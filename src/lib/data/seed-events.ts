@@ -2,6 +2,53 @@ import { EventItem } from '@/types';
 
 export const SEED_EVENTS: EventItem[] = [
   {
+    id: 'f28ab94e-8c96-4b7d-b9f8-df6917435db2',
+    slug: 'ey-techathon-70-ai-for-a-billion-voices',
+    title: 'EY Techathon 7.0 | AI for a Billion Voices',
+    type: 'hackathon',
+    start_at: '2027-03-15T10:00:00+05:30',
+    end_at: '2027-03-15T20:00:00+05:30',
+    venue_name: 'Online (Pan-India Rounds 1 & 2) · In-Person Grand Finale',
+    venue_map_url: '',
+    city: 'Pan-India',
+    mode: 'hybrid',
+    fee_text: 'Free',
+    is_free: true,
+    eligibility: 'UG & PG students across India (18+, full-time or part-time, any discipline)',
+    team_size: '1–5 Members (Cross-college allowed)',
+    prize: '₹5,00,000 Cash Prizes + EY PPIs + Mentoring',
+    organizer: 'EY (Ernst & Young)',
+    register_url: 'https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992?ref=CCUj0sKL',
+    deadline_at: '2027-01-15T23:59:00+05:30',
+    reel_url: '',
+    reel_code: '09',
+    poster_url: '/posters/ey-techathon-70-ai-for-a-billion-voices.jpg',
+    description: `⚠️ **STRICT ELIGIBILITY & DEADLINE:** Registrations close **15 Jan 2027** and Round 1 Idea Submissions close **17 Jan 2027 (11:59 PM IST)** — submit early! Open strictly to **UG & PG college students (18+) across India** (max one team per student; cross-college teams allowed).
+
+Three AI Missions:
+• **AI for Every Citizen:** Voice-first public-service navigator turning spoken needs into guided next steps and document checklists.
+• **AI for Every Worker:** Voice-and-vision copilot guiding frontline workers through evidence capture and task-readiness reports.
+• **AI for Every Business:** Voice-first navigator helping Indian MSMEs complete registrations, approvals, and compliance journeys.
+
+Stages & Timelines:
+• **Round 1 — Idea Submission (Open until 17 Jan 2027):** Submit a PPT deck, wireframes, Word doc, or PDF explaining the problem, voice-first workflow, and market research.
+• **Round 2 — Solution Development (26 Jan – 28 Feb 2027):** Shortlisted teams build and submit their working AI solution.
+• **Round 3 — Grand Finale (15 Mar 2027):** National Finalists pitch live in person to the EY jury.
+
+Rewards & Perks:
+• **Winner:** **₹3,00,000** cash prize | **Runner-Up:** **₹2,00,000** cash prize.
+• **EY Pre-Placement Interviews (PPIs):** All National Finalists considered for EY PPIs, plus People's Choice Award, mentoring, and certificates.
+
+Important Links:
+• **Register on Unstop:** https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992?ref=CCUj0sKL
+• **Official EY Portal:** https://www.ey.com/en_in/techathon-7`,
+    featured_note: 'Flagship pan-India voice-first AI hackathon by EY with ₹5 Lakh cash prizes, EY Pre-Placement Interviews (PPIs), and 1–5 member cross-college teams. Registrations close 15 Jan 2027!',
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-25T17:03:55+05:30',
+    updated_at: '2026-12-25T17:03:55+05:30',
+  },
+  {
     id: 'a11ac84f-4d32-472e-848e-26f5d130a007',
     slug: 'llm-observability-pretraining-to-production-aiyatra',
     title: 'LLM Observability: From Pre-Training to Production – AIYatra & Grafana',

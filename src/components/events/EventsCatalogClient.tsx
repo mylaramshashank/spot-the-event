@@ -60,7 +60,9 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
 
     // Mode filter
     if (filters.mode !== "all") {
-      list = list.filter((e) => e.mode === filters.mode);
+      list = list.filter((e) =>
+        filters.mode === "online" ? e.mode === "online" || e.mode === "hybrid" : e.mode === filters.mode
+      );
     }
 
     // Only open

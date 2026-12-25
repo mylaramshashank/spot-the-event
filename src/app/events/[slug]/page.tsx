@@ -100,6 +100,8 @@ export default async function EventPage({ params }: EventPageProps) {
     eventAttendanceMode:
       event.mode === "online"
         ? "https://schema.org/OnlineEventAttendanceMode"
+        : event.mode === "hybrid"
+        ? "https://schema.org/MixedEventAttendanceMode"
         : "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: isEnded
       ? "https://schema.org/EventCancelled"
@@ -110,7 +112,7 @@ export default async function EventPage({ params }: EventPageProps) {
       address: {
         "@type": "PostalAddress",
         addressLocality: event.city || "Hyderabad",
-        addressRegion: "Telangana",
+        addressRegion: event.city === "Hyderabad" ? "Telangana" : "India",
         addressCountry: "IN",
       },
     },
