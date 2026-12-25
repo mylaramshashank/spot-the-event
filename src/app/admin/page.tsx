@@ -11,8 +11,10 @@ import {
   updateSuggestionStatus,
   getClickAnalytics,
   generateWeeklyDigest,
+  DigestMode,
+  WHATSAPP_CHANNEL_URL,
 } from "@/lib/storage";
-import { formatShortDate, sanitizeExternalUrl } from "@/lib/utils";
+import { formatShortDate, getEventStatus, sanitizeExternalUrl } from "@/lib/utils";
 
 function formatForDatetimeInput(isoString: string): string {
   try {
@@ -40,8 +42,12 @@ export default function AdminPage() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [suggestions, setSuggestions] = useState<SuggestionItem[]>([]);
   const [analytics, setAnalytics] = useState(getClickAnalytics());
+  const [digestMode, setDigestMode] = useState<DigestMode>("channel");
+  const [includeChannelLink, setIncludeChannelLink] = useState(true);
+  const [digestSelectedIds, setDigestSelectedIds] = useState<string[]>([]);
   const [digestText, setDigestText] = useState("");
   const [digestCopied, setDigestCopied] = useState(false);
+  const [isCleaningClosed, setIsCleaningClosed] = useState(false);
   const [dbMode, setDbMode] = useState<"checking" | "supabase" | "local">("checking");
   const [statusNotice, setStatusNotice] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -89,8 +95,18 @@ export default function AdminPage() {
       if (evRes.ok) {
         const evData = await evRes.json();
         const list: EventItem[] = Array.isArray(evData.events) ? evData.events : [];
+        const openIds = list
+          .filter((e) => e.status === "published" && getEventStatus(e) !== "ended")
+          .map((e) => e.id);
         setEvents(list);
-        setDigestText(generateWeeklyDigest(list));
+        setDigestSelectedIds(openIds);
+        setDigestText(
+          generateWeeklyDigest(list, {
+            mode: digestMode,
+            includeChannelLink,
+            selectedIds: openIds,
+          })
+        );
         setDbMode("supabase");
 
         if (sugRes.ok) {
@@ -112,10 +128,20 @@ export default function AdminPage() {
     }
 
     const evts = getEvents();
+    const openIds = evts
+      .filter((e) => e.status === "published" && getEventStatus(e) !== "ended")
+      .map((e) => e.id);
     setEvents(evts);
+    setDigestSelectedIds(openIds);
     setSuggestions(getSuggestions());
     setAnalytics(getClickAnalytics());
-    setDigestText(generateWeeklyDigest(evts));
+    setDigestText(
+      generateWeeklyDigest(evts, {
+        mode: digestMode,
+        includeChannelLink,
+        selectedIds: openIds,
+      })
+    );
     setDbMode("local");
   };
 
@@ -427,13 +453,47 @@ export default function AdminPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Delete this event from the board?")) {
+    if (confirm("Delete this event and any stored poster from the database?")) {
       if (dbMode === "supabase") {
         await fetch(`/api/admin/events?id=${encodeURIComponent(id)}`, { method: "DELETE" });
       } else {
         deleteEvent(id);
       }
       await loadData();
+    }
+  };
+
+  const handleCleanupClosed = async () => {
+    const closedEvents = events.filter((e) => getEventStatus(e) === "ended");
+    if (closedEvents.length === 0) return;
+
+    if (
+      !confirm(
+        `Delete all ${closedEvents.length} registration-closed event(s) and unused stored posters from the database to save storage?`
+      )
+    ) {
+      return;
+    }
+
+    setIsCleaningClosed(true);
+    try {
+      if (dbMode === "supabase") {
+        const res = await fetch("/api/admin/events?scope=closed", { method: "DELETE" });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          setStatusNotice(
+            `Removed ${data.deletedCount ?? closedEvents.length} closed event(s) and ${data.removedStorageFiles ?? 0} stored poster(s).`
+          );
+        } else {
+          setStatusNotice(data?.error || "Failed to clean up closed events.");
+        }
+      } else {
+        closedEvents.forEach((evt) => deleteEvent(evt.id));
+        setStatusNotice(`Removed ${closedEvents.length} closed event(s).`);
+      }
+      await loadData();
+    } finally {
+      setIsCleaningClosed(false);
     }
   };
 
@@ -478,10 +538,49 @@ export default function AdminPage() {
     setActiveTab("new_event");
   };
 
+  const handleDeleteSuggestion = async (id: string) => {
+    if (!confirm("Delete this suggestion from the database?")) return;
+    if (dbMode === "supabase") {
+      await fetch(`/api/admin/suggestions?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    }
+    await loadData();
+  };
+
+  const rebuildDigest = (
+    nextMode: DigestMode,
+    nextIncludeChannel: boolean,
+    nextSelectedIds: string[]
+  ) => {
+    setDigestMode(nextMode);
+    setIncludeChannelLink(nextIncludeChannel);
+    setDigestSelectedIds(nextSelectedIds);
+    setDigestText(
+      generateWeeklyDigest(events, {
+        mode: nextMode,
+        includeChannelLink: nextIncludeChannel,
+        selectedIds: nextSelectedIds,
+      })
+    );
+  };
+
+  const handleToggleDigestEvent = (id: string) => {
+    const nextIds = digestSelectedIds.includes(id)
+      ? digestSelectedIds.filter((item) => item !== id)
+      : [...digestSelectedIds, id];
+    rebuildDigest(digestMode, includeChannelLink, nextIds);
+  };
+
   const handleCopyDigest = () => {
-    navigator.clipboard.writeText(digestText);
+    navigator.clipboard?.writeText(digestText).catch(() => {});
     setDigestCopied(true);
     setTimeout(() => setDigestCopied(false), 2000);
+  };
+
+  const handleCopyAndOpenChannel = () => {
+    navigator.clipboard?.writeText(digestText).catch(() => {});
+    setDigestCopied(true);
+    setTimeout(() => setDigestCopied(false), 2500);
+    window.open(WHATSAPP_CHANNEL_URL, "_blank", "noopener,noreferrer");
   };
 
   // Loading session check
@@ -662,71 +761,108 @@ export default function AdminPage() {
       {/* TAB 1: EVENTS LIST */}
       {activeTab === "events" && (
         <div className="space-y-3">
-          {events.map((evt) => (
-            <div
-              key={evt.id}
-              className="bg-paper border border-rule p-4 sm:p-5 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-            >
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-sans font-semibold uppercase ${
-                      evt.status === "published"
-                        ? "bg-emerald-100 text-emerald"
-                        : "bg-rule text-slate"
-                    }`}
-                  >
-                    {evt.status}
-                  </span>
-                  <span className="text-xs text-slate font-sans">
-                    {formatShortDate(evt.start_at)} · {evt.type}
-                  </span>
-                  {evt.reel_code && (
-                    <span className="text-xs text-navy-900 font-semibold font-mono">
-                      /r/{evt.reel_code}
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-display text-lg font-semibold text-navy-900">
-                  {evt.title}
-                </h3>
+          {(() => {
+            const openCount = events.filter((e) => getEventStatus(e) !== "ended").length;
+            const closedCount = events.length - openCount;
+            return (
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-paper border border-rule p-3.5 rounded-sm">
                 <p className="text-xs font-sans text-slate">
-                  {evt.venue_name} · {evt.fee_text}
+                  <strong className="text-navy-900">{openCount}</strong> open ·{" "}
+                  <strong className="text-navy-900">{closedCount}</strong> registration-closed
                 </p>
+                {closedCount > 0 && (
+                  <button
+                    type="button"
+                    disabled={isCleaningClosed}
+                    onClick={handleCleanupClosed}
+                    className="px-3 py-1.5 text-xs font-sans font-semibold text-rust bg-rust/10 border border-rust/25 rounded-sm hover:bg-rust hover:text-offwhite transition-colors disabled:opacity-50"
+                  >
+                    {isCleaningClosed
+                      ? "Cleaning DB..."
+                      : `Clean Up Closed Events (${closedCount})`}
+                  </button>
+                )}
               </div>
+            );
+          })()}
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-rule">
-                <button
-                  type="button"
-                  onClick={() => handleToggleStatus(evt)}
-                  className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
-                >
-                  {evt.status === "published" ? "Hide" : "Publish"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleEdit(evt)}
-                  className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDuplicate(evt)}
-                  className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
-                >
-                  Duplicate
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(evt.id)}
-                  className="px-2.5 py-1 text-xs font-sans font-medium text-rust bg-rust/10 border border-rust/20 rounded-sm hover:bg-rust hover:text-offwhite transition-colors"
-                >
-                  Delete
-                </button>
+          {events.map((evt) => {
+            const isClosed = getEventStatus(evt) === "ended";
+            return (
+              <div
+                key={evt.id}
+                className="bg-paper border border-rule p-4 sm:p-5 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`px-2 py-0.5 rounded text-xs font-sans font-semibold uppercase ${
+                        evt.status === "published"
+                          ? "bg-emerald-100 text-emerald"
+                          : "bg-rule text-slate"
+                      }`}
+                    >
+                      {evt.status}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded text-xs font-sans font-semibold uppercase ${
+                        isClosed
+                          ? "bg-rust/10 text-rust"
+                          : "bg-surface border border-rule text-navy-900"
+                      }`}
+                    >
+                      {isClosed ? "Closed" : "Open"}
+                    </span>
+                    <span className="text-xs text-slate font-sans">
+                      {formatShortDate(evt.start_at)} · {evt.type}
+                    </span>
+                    {evt.reel_code && (
+                      <span className="text-xs text-navy-900 font-semibold font-mono">
+                        /r/{evt.reel_code}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-navy-900">
+                    {evt.title}
+                  </h3>
+                  <p className="text-xs font-sans text-slate">
+                    {evt.venue_name} · {evt.fee_text}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-rule">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleStatus(evt)}
+                    className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
+                  >
+                    {evt.status === "published" ? "Hide" : "Publish"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleEdit(evt)}
+                    className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDuplicate(evt)}
+                    className="px-2.5 py-1 text-xs font-sans font-medium bg-offwhite border border-rule hover:border-navy-900 rounded-sm"
+                  >
+                    Duplicate
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(evt.id)}
+                    className="px-2.5 py-1 text-xs font-sans font-medium text-rust bg-rust/10 border border-rust/20 rounded-sm hover:bg-rust hover:text-offwhite transition-colors"
+                  >
+                    Delete
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -1072,63 +1208,202 @@ export default function AdminPage() {
                   </a>
                 </div>
 
-                {sug.status === "pending" && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleApproveSuggestion(sug)}
-                      className="px-3 py-1.5 bg-emerald text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-emerald/90"
-                    >
-                      Approve to Draft &rarr;
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleUpdateSuggestionStatus(sug.id, "rejected")}
-                      className="px-3 py-1.5 bg-paper border border-rule text-slate text-xs font-sans font-medium rounded-sm hover:text-navy-900"
-                    >
-                      Reject
-                    </button>
-                  </div>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {sug.status === "pending" && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleApproveSuggestion(sug)}
+                        className="px-3 py-1.5 bg-emerald text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-emerald/90"
+                      >
+                        Approve to Draft &rarr;
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateSuggestionStatus(sug.id, "rejected")}
+                        className="px-3 py-1.5 bg-paper border border-rule text-slate text-xs font-sans font-medium rounded-sm hover:text-navy-900"
+                      >
+                        Reject
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteSuggestion(sug.id)}
+                    className="px-3 py-1.5 bg-rust/10 border border-rust/20 text-rust text-xs font-sans font-medium rounded-sm hover:bg-rust hover:text-offwhite transition-colors"
+                  >
+                    Delete
+                  </button>
+                </div>
               </div>
             ))
           )}
         </div>
       )}
 
-      {/* TAB 4: SUNDAY WHATSAPP DIGEST GENERATOR */}
-      {activeTab === "digest" && (
-        <div className="bg-paper border border-rule p-6 sm:p-8 rounded-sm">
-          <div className="flex items-center justify-between mb-4 pb-2 border-b border-rule">
-            <div>
-              <span className="text-[11px] font-sans font-semibold tracking-eyebrow uppercase text-emerald block mb-1">
-                ONE-CLICK BROADCAST COPY
-              </span>
-              <h3 className="font-display text-2xl font-semibold text-navy-900">
-                Sunday WhatsApp Message Generator
-              </h3>
+      {/* TAB 4: WHATSAPP CHANNEL DIGEST GENERATOR */}
+      {activeTab === "digest" && (() => {
+        const openEvents = events.filter(
+          (e) => e.status === "published" && getEventStatus(e) !== "ended"
+        );
+        const waShareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(digestText)}`;
+
+        return (
+          <div className="bg-paper border border-rule p-6 sm:p-8 rounded-sm space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-rule">
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-navy-900">
+                  WhatsApp Channel Digest Generator
+                </h2>
+                <p className="text-xs font-sans text-slate mt-1">
+                  Auto-filters to open events only, uses your short <code className="text-navy-900 font-semibold">/r/code</code> links, and formats for WhatsApp Channels.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyAndOpenChannel}
+                  className="h-10 px-4 bg-emerald text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-emerald/90 active:scale-95 transition-all"
+                >
+                  {digestCopied ? "Copied! Opening Channel..." : "Copy & Open WhatsApp Channel \u2192"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyDigest}
+                  className="h-10 px-3.5 bg-offwhite border border-rule text-navy-900 text-xs font-sans font-semibold rounded-sm hover:border-navy-900 transition-colors"
+                >
+                  {digestCopied ? "Copied!" : "Copy Only"}
+                </button>
+                <a
+                  href={waShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-10 px-3.5 bg-offwhite border border-rule text-navy-900 text-xs font-sans font-semibold rounded-sm hover:border-navy-900 inline-flex items-center transition-colors"
+                >
+                  Share to Chats &rarr;
+                </a>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={handleCopyDigest}
-              className="h-10 px-4 bg-emerald text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-emerald/90 active:scale-95 transition-all"
-            >
-              {digestCopied ? "Copied to Clipboard!" : "Copy WhatsApp Message"}
-            </button>
+
+            {/* Format selector + options */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: "channel", label: "Channel Broadcast" },
+                    { id: "urgent", label: "Closing Soon Alert" },
+                    { id: "compact", label: "Compact List" },
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => rebuildDigest(tab.id, includeChannelLink, digestSelectedIds)}
+                    className={`px-3 py-1.5 text-xs font-sans font-semibold rounded-sm border transition-colors ${
+                      digestMode === tab.id
+                        ? "bg-navy-900 text-offwhite border-navy-900"
+                        : "bg-offwhite text-slate border-rule hover:text-navy-900"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+
+              <label className="inline-flex items-center gap-2 text-xs font-sans text-navy-900 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeChannelLink}
+                  onChange={(e) =>
+                    rebuildDigest(digestMode, e.target.checked, digestSelectedIds)
+                  }
+                  className="rounded border-rule accent-emerald"
+                />
+                <span>Include WhatsApp Channel invite link</span>
+              </label>
+            </div>
+
+            {/* Event picker checkboxes */}
+            {openEvents.length > 0 && (
+              <div className="bg-offwhite border border-rule p-3.5 rounded-sm space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-sans font-semibold text-navy-900">
+                    Include Open Events ({digestSelectedIds.length}/{openEvents.length})
+                  </span>
+                  <div className="flex items-center gap-3 text-xs font-sans">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        rebuildDigest(
+                          digestMode,
+                          includeChannelLink,
+                          openEvents.map((e) => e.id)
+                        )
+                      }
+                      className="text-emerald font-semibold hover:underline"
+                    >
+                      Select All
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rebuildDigest(digestMode, includeChannelLink, [])}
+                      className="text-slate hover:text-navy-900 underline"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {openEvents.map((evt) => (
+                    <label
+                      key={evt.id}
+                      className="flex items-center gap-2 text-xs font-sans text-navy-900 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={digestSelectedIds.includes(evt.id)}
+                        onChange={() => handleToggleDigestEvent(evt.id)}
+                        className="rounded border-rule accent-emerald"
+                      />
+                      <span className="truncate">
+                        {evt.title} ({formatShortDate(evt.deadline_at)})
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-xs font-sans text-slate">
+                  Editable message preview · {digestText.length} characters
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    rebuildDigest(digestMode, includeChannelLink, digestSelectedIds)
+                  }
+                  className="text-xs font-sans font-semibold text-navy-900 hover:text-emerald underline"
+                >
+                  Reset Draft
+                </button>
+              </div>
+              <textarea
+                rows={15}
+                value={digestText}
+                onChange={(e) => setDigestText(e.target.value)}
+                className="w-full p-4 bg-offwhite border border-rule text-navy-900 font-mono text-xs sm:text-sm rounded-sm leading-relaxed focus:outline-none focus:border-navy-900"
+              />
+            </div>
+
+            <p className="text-xs font-sans text-slate">
+              WhatsApp Channels do not support automatic pre-filled links from external websites, so{" "}
+              <strong className="text-navy-900">Copy &amp; Open WhatsApp Channel</strong> copies your formatted message first and opens your Channel ready to paste and send.
+            </p>
           </div>
-
-          <p className="text-xs font-sans text-slate mb-4">
-            Generated automatically from all published upcoming events. Formatted with emojis, clean line breaks, and direct tracking links.
-          </p>
-
-          <textarea
-            readOnly
-            rows={14}
-            value={digestText}
-            className="w-full p-4 bg-offwhite border border-rule text-navy-900 font-mono text-xs sm:text-sm rounded-sm leading-relaxed"
-          />
-        </div>
-      )}
+        );
+      })()}
 
       {/* TAB 5: CLICK ANALYTICS */}
       {activeTab === "analytics" && (

@@ -167,13 +167,74 @@ export async function DELETE(req: NextRequest) {
   const supabase = getSupabaseAdminClient();
   if (!supabase) return missingAdminDbResponse();
 
+  const extractPosterPath = (url: unknown): string | null => {
+    if (typeof url !== "string" || !url.includes("/storage/v1/object/public/posters/")) {
+      return null;
+    }
+    const rawPath = url.split("/storage/v1/object/public/posters/")[1]?.split("?")[0];
+    return rawPath ? decodeURIComponent(rawPath) : null;
+  };
+
   const { searchParams } = new URL(req.url);
+  const scope = searchParams.get("scope")?.trim();
+
+  if (scope === "closed") {
+    const { data: allRows, error: fetchError } = await supabase
+      .from("events")
+      .select("id, end_at, deadline_at, poster_url");
+
+    if (fetchError) {
+      return jsonNoStore({ error: fetchError.message }, { status: 500 });
+    }
+
+    const now = Date.now();
+    const closedRows = (allRows || []).filter(
+      (r) =>
+        now > new Date(String(r.deadline_at || "")).getTime() ||
+        now > new Date(String(r.end_at || "")).getTime()
+    );
+    const activePosterPaths = new Set(
+      (allRows || [])
+        .filter((r) => !closedRows.some((c) => c.id === r.id))
+        .map((r) => extractPosterPath(r.poster_url))
+        .filter((p): p is string => Boolean(p))
+    );
+
+    const closedIds = closedRows.map((r) => r.id);
+    if (closedIds.length > 0) {
+      const { error: delError } = await supabase.from("events").delete().in("id", closedIds);
+      if (delError) {
+        return jsonNoStore({ error: delError.message }, { status: 500 });
+      }
+    }
+
+    const { data: bucketFiles } = await supabase.storage.from("posters").list("", { limit: 200 });
+    const orphanFiles = (bucketFiles || [])
+      .map((f) => f.name)
+      .filter((name) => Boolean(name) && name !== ".emptyFolderPlaceholder" && !activePosterPaths.has(name));
+
+    if (orphanFiles.length > 0) {
+      await supabase.storage.from("posters").remove(orphanFiles);
+    }
+
+    return jsonNoStore({
+      deleted: true,
+      deletedCount: closedIds.length,
+      removedStorageFiles: orphanFiles.length,
+    });
+  }
+
   const id = searchParams.get("id")?.trim();
   const slug = searchParams.get("slug")?.trim();
 
   if (!id && !slug) {
     return jsonNoStore({ error: "Event id or slug is required." }, { status: 400 });
   }
+
+  const lookup = isUuid(id)
+    ? supabase.from("events").select("id, poster_url").eq("id", id).maybeSingle()
+    : supabase.from("events").select("id, poster_url").eq("slug", slug || id || "").maybeSingle();
+  const { data: targetRow } = await lookup;
 
   const query = isUuid(id)
     ? supabase.from("events").delete().eq("id", id)
@@ -182,6 +243,11 @@ export async function DELETE(req: NextRequest) {
   const { error } = await query;
   if (error) {
     return jsonNoStore({ error: error.message }, { status: 500 });
+  }
+
+  const posterPath = extractPosterPath(targetRow?.poster_url);
+  if (posterPath) {
+    await supabase.storage.from("posters").remove([posterPath]);
   }
 
   return jsonNoStore({ deleted: true });

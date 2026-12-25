@@ -66,3 +66,29 @@ export async function PATCH(req: NextRequest) {
 
   return jsonNoStore({ ok: true });
 }
+
+export async function DELETE(req: NextRequest) {
+  const denied = requireAdminSession(req);
+  if (denied) return denied;
+
+  const supabase = getSupabaseAdminClient();
+  if (!supabase) {
+    return jsonNoStore(
+      { error: "Supabase Secret Key (SUPABASE_SERVICE_ROLE_KEY) is not configured on the server." },
+      { status: 503 }
+    );
+  }
+
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id")?.trim();
+  if (!isUuid(id)) {
+    return jsonNoStore({ error: "Valid suggestion id is required." }, { status: 400 });
+  }
+
+  const { error } = await supabase.from("suggestions").delete().eq("id", id);
+  if (error) {
+    return jsonNoStore({ error: error.message }, { status: 500 });
+  }
+
+  return jsonNoStore({ deleted: true });
+}
