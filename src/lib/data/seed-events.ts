@@ -2,6 +2,44 @@ import { EventItem } from '@/types';
 
 export const SEED_EVENTS: EventItem[] = [
   {
+    id: 'b47b1d80-e68e-41e7-90a7-03514e112e62',
+    slug: 'originate-20-spec-hyderabad',
+    title: "ORIGINATE 2.0 – 36-Hour Hackathon at St. Peter's Engineering College",
+    type: 'hackathon',
+    start_at: '2027-01-07T09:00:00+05:30',
+    end_at: '2027-01-08T21:00:00+05:30',
+    venue_name: "St. Peter's Engineering College (SPEC), Quthbullapur, Hyderabad, Telangana",
+    venue_map_url: "https://maps.google.com/?q=St.+Peter%27s+Engineering+College+Quthbullapur+Hyderabad+Telangana",
+    city: 'Hyderabad',
+    mode: 'in_person',
+    fee_text: '₹499 / member (Pay after selection)',
+    is_free: false,
+    eligibility: 'B.Tech undergraduate students only',
+    team_size: '3–5 Members',
+    prize: '₹1,00,000 Prize Pool + Certificates & Microsoft AI Hub Mentoring',
+    organizer: "ORIGIN (Dept. of CSE, St. Peter's Engineering College) × Microsoft AI Innovators Hub",
+    register_url: 'https://unstop.com/hackathons/originate-20-st-peters-engineering-college-spec-hyderabad-telangana-1835583',
+    deadline_at: '2027-01-01T00:00:00+05:30',
+    reel_url: '',
+    reel_code: '10',
+    poster_url: '/posters/originate-20-spec-hyderabad.jpg',
+    description: `⚠️ **ELIGIBILITY & PAYMENT RULE:** Open strictly to **B.Tech undergraduate students** in teams of **3–5 members**. Round 1 abstract PDF (max **4 MB**) closes **1 Jan 2027 (12:00 AM IST)** — **₹499/member fee applies ONLY if shortlisted** (non-refundable; report by **8:00 AM on 7 Jan** with laptops, chargers & college ID cards).
+
+Event Highlights:
+• **36-Hour Offline Hackathon:** Hosted at **St. Peter's Engineering College (SPEC), Quthbullapur, Hyderabad** on **7–8 Jan 2027**, in association with **Microsoft AI Innovators Hub**.
+• **₹1 Lakh Prize Pool:** Cash prizes for winners, certificates for all participants, and mentorship from Microsoft AI Innovators Hub judges.
+• **9 Domains:** Agentic AI, Cybersecurity, ClimateTech, HealthTech, Robotics, SpaceTech, and Open Innovation (problem statements revealed after Day 1 inauguration).
+• **4 Evaluation Checkpoints:** Three progress reviews plus the final prototype judging round after code freeze.
+
+Important Links:
+• **Register on Unstop:** https://unstop.com/hackathons/originate-20-st-peters-engineering-college-spec-hyderabad-telangana-1835583`,
+    featured_note: "36-hour in-person international hackathon right in Hyderabad at St. Peter's Engineering College (SPEC) in association with Microsoft AI Innovators Hub — ₹1 Lakh prize pool and no upfront fee for abstract round!",
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-25T17:07:23+05:30',
+    updated_at: '2026-12-25T17:07:23+05:30',
+  },
+  {
     id: 'f28ab94e-8c96-4b7d-b9f8-df6917435db2',
     slug: 'ey-techathon-70-ai-for-a-billion-voices',
     title: 'EY Techathon 7.0 | AI for a Billion Voices',
