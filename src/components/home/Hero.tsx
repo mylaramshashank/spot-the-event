@@ -17,17 +17,23 @@ function InstagramProfileCard() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Visit Shashank on Instagram (@buildwithshashankk)"
-      className="block w-[280px] sm:w-[320px] md:w-[340px] rounded-3xl bg-paper border border-rule shadow-md hover:shadow-lg hover:border-navy-900/25 transition-all duration-200 overflow-hidden"
+      onClick={() => trackClick("instagram", undefined, "hero_instagram_card")}
+      className="block w-[280px] sm:w-[320px] md:w-[340px] rounded-3xl bg-white border border-rule shadow-md hover:shadow-lg hover:border-navy-900/25 transition-all duration-200 overflow-hidden"
     >
       <Image
-        src="/instagram-card-enhanced.png"
-        alt="Shashank Instagram Profile (@buildwithshashankk)"
-        width={872}
-        height={898}
+        src="/instagram-card.jpg"
+        alt="Shashank Instagram Profile (@buildwithshashankk · 2,008 followers)"
+        width={987}
+        height={1024}
         priority
         sizes="(max-width: 640px) 280px, (max-width: 768px) 320px, 340px"
         className="w-full h-auto block"
       />
+      <div className="px-3 pb-3 pt-1 bg-white">
+        <span className="block w-full py-2.5 rounded-xl bg-[#0066CC] text-white text-center text-xs sm:text-sm font-semibold tracking-wide">
+          Follow on Instagram
+        </span>
+      </div>
     </a>
   );
 }
