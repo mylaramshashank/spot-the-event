@@ -26,8 +26,12 @@ const config: Config = {
           DEFAULT: "#475569", // Crisp muted text
         },
         emerald: {
-          DEFAULT: "#10B981", // Vibrant, crisp tech emerald (no murky olive/forest)
+          DEFAULT: "#047857", // WCAG AA compliant primary brand emerald (5.48:1 with white text)
+          400: "#34D399",     // Bright emerald for dark navy surfaces
+          500: "#10B981",     // High-contrast vibrant emerald on dark navy (7.75:1 with navy-950 ink)
           600: "#059669",
+          700: "#047857",
+          800: "#065F46",     // Deep emerald for light mint pill labels (6.78:1 on #D1FAE5)
           100: "#D1FAE5",
           50: "#ECFDF5",
         },

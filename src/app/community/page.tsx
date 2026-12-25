@@ -46,23 +46,20 @@ export default function CommunityPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Header */}
       <div className="mb-8">
-        <span className="text-[12px] font-semibold tracking-eyebrow uppercase text-emerald-600 block mb-1">
-          HYDERABAD BUILDERS COMMUNITY
-        </span>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tight">
           The WhatsApp Channel
         </h1>
-        <p className="mt-3 text-base text-slate leading-relaxed">
+        <p className="mt-3 text-base text-slate leading-relaxed max-w-[60ch]">
           Only verified Hyderabad hackathons, meetups, and workshops. Zero member chatter.
         </p>
       </div>
 
       {/* Main CTA Block */}
-      <div className="bg-navy-900 text-offwhite p-6 sm:p-8 rounded-3xl shadow-xl mb-12">
+      <div className="bg-navy-900 text-offwhite p-6 sm:p-8 rounded-3xl border border-navy-700 mb-12">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-offwhite mb-3">
           Join 4,200+ Hyderabad engineering students
         </h2>
-        <p className="text-sm text-offwhite/80 leading-relaxed mb-6">
+        <p className="text-sm sm:text-base text-offwhite/85 leading-relaxed mb-6 max-w-[60ch]">
           Be the first to get registration links before reels hit the Instagram algorithm.
         </p>
 
@@ -72,14 +69,14 @@ export default function CommunityPage() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleJoin}
-            className="h-12 px-6 rounded-full bg-emerald text-white font-semibold text-sm inline-flex items-center justify-center hover:bg-emerald-600 active:scale-95 transition-all text-center shadow-md"
+            className="h-12 px-6 rounded-full bg-emerald-500 text-navy-950 font-bold text-sm inline-flex items-center justify-center hover:bg-emerald-400 active:scale-[0.98] transition-all text-center shadow-sm"
           >
             Open in WhatsApp &rarr;
           </a>
           <button
             type="button"
             onClick={handleCopy}
-            className="h-12 px-5 rounded-full border border-offwhite/20 hover:border-offwhite/40 text-offwhite font-medium text-xs inline-flex items-center justify-center transition-colors"
+            className="h-12 px-5 rounded-full border border-offwhite/25 hover:border-offwhite/50 text-offwhite font-semibold text-xs sm:text-sm inline-flex items-center justify-center transition-colors"
           >
             {copied ? "Link Copied to Clipboard!" : "Copy Channel Link"}
           </button>
@@ -88,31 +85,25 @@ export default function CommunityPage() {
 
       {/* What You Get */}
       <div className="mb-12">
-        <h3 className="text-2xl font-bold text-navy-900 mb-6 pb-2 border-b border-rule">
+        <h2 className="text-2xl font-bold text-navy-900 mb-6 pb-2 border-b border-rule">
           What you get
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl shadow-xs">
-            <span className="text-rust font-semibold text-xs tracking-eyebrow block mb-2">
-              01 / DEADLINE ALERTS
-            </span>
-            <h4 className="text-lg font-bold text-navy-900 mb-1">
-              48h Warnings
-            </h4>
-            <p className="text-xs sm:text-sm text-slate leading-relaxed">
-              When high-value hackathons near registration capacity, we send a quick ping so you don’t miss out.
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl">
+            <h3 className="text-lg font-bold text-navy-900 mb-2">
+              48h Deadline Warnings
+            </h3>
+            <p className="text-sm text-slate leading-relaxed max-w-[55ch]">
+              When high-value hackathons near registration capacity, we send a quick ping so you don&rsquo;t miss out.
             </p>
           </div>
 
-          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl shadow-xs">
-            <span className="text-navy-900 font-semibold text-xs tracking-eyebrow block mb-2">
-              02 / ZERO SPAM
-            </span>
-            <h4 className="text-lg font-bold text-navy-900 mb-1">
-              No Group Chatter
-            </h4>
-            <p className="text-xs sm:text-sm text-slate leading-relaxed">
-              Broadcast only. No &ldquo;good morning&rdquo; texts, no college election forwards, no noise.
+          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl">
+            <h3 className="text-lg font-bold text-navy-900 mb-2">
+              No Group Chatter or Spam
+            </h3>
+            <p className="text-sm text-slate leading-relaxed max-w-[55ch]">
+              Broadcast only. No good-morning forwards, no college election spam, and no public phone numbers.
             </p>
           </div>
         </div>
@@ -120,35 +111,35 @@ export default function CommunityPage() {
 
       {/* Collapsible FAQ Accordion */}
       <div className="mb-12">
-        <h3 className="text-2xl font-bold text-navy-900 mb-6 pb-2 border-b border-rule">
+        <h2 className="text-2xl font-bold text-navy-900 mb-6 pb-2 border-b border-rule">
           Frequently asked questions
-        </h3>
+        </h2>
         <div className="space-y-3">
           {faqs.map((faq, i) => {
             const isOpen = openFaq === i;
             return (
               <div
                 key={i}
-                className="bg-paper border border-rule rounded-2xl overflow-hidden shadow-xs transition-all duration-200"
+                className="bg-paper border border-rule rounded-2xl overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(i)}
-                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 hover:bg-surface/50 transition-colors"
+                  className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 hover:bg-surface/60 transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <h4 className="text-base sm:text-lg font-bold text-navy-900">
+                  <h3 className="text-base sm:text-lg font-bold text-navy-900">
                     {faq.q}
-                  </h4>
+                  </h3>
                   <ChevronDown
                     className={`w-5 h-5 text-slate shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-emerald-600" : ""
+                      isOpen ? "rotate-180 text-emerald" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-xs sm:text-sm text-slate leading-relaxed border-t border-rule/50 animate-in fade-in duration-150">
-                    <p className="pt-3">{faq.a}</p>
+                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-sm sm:text-base text-slate leading-relaxed border-t border-rule/60">
+                    <p className="pt-3 max-w-[68ch]">{faq.a}</p>
                   </div>
                 )}
               </div>
@@ -158,37 +149,37 @@ export default function CommunityPage() {
       </div>
 
       {/* Connect with Shashank */}
-      <div className="bg-paper border border-rule rounded-2xl p-6 sm:p-8 text-center shadow-xs">
-        <h3 className="text-xl font-bold text-navy-900 mb-2">
+      <div className="bg-paper border border-rule rounded-2xl p-6 sm:p-8 text-center">
+        <h2 className="text-xl sm:text-2xl font-bold text-navy-900 mb-2">
           Want to connect directly with Shashank?
-        </h3>
-        <p className="text-xs sm:text-sm text-slate max-w-md mx-auto mb-5 leading-relaxed">
-          Questions about an event, feedback on the board, or collaboration inquiries — feel free to reach out anytime.
+        </h2>
+        <p className="text-sm text-slate max-w-md mx-auto mb-5 leading-relaxed">
+          Questions about an event, feedback on the board, or collaboration inquiries &mdash; reach out anytime.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="https://www.linkedin.com/in/mylaramshashank/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy-900 text-offwhite text-xs font-semibold hover:bg-navy-800 transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy-900 text-offwhite text-xs font-semibold hover:bg-navy-800 transition-colors"
           >
-            <Linkedin className="w-3.5 h-3.5 text-emerald" />
+            <Linkedin className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
             <span>LinkedIn</span>
           </a>
           <a
             href="https://github.com/mylaramshashank"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy-900 text-offwhite text-xs font-semibold hover:bg-navy-800 transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-navy-900 text-offwhite text-xs font-semibold hover:bg-navy-800 transition-colors"
           >
-            <Github className="w-3.5 h-3.5 text-emerald" />
+            <Github className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
             <span>GitHub</span>
           </a>
           <a
             href="mailto:mylaramshashank@gmail.com"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald text-white text-xs font-semibold hover:bg-emerald-600 transition-colors shadow-xs"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
           >
-            <Mail className="w-3.5 h-3.5" />
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Email</span>
           </a>
         </div>

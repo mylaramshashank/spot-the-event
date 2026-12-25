@@ -20,16 +20,16 @@ export function Footer() {
               Hyderabad’s tech events, hackathons, meetups and workshops featured in the reels. Direct registrations with zero noise.
             </p>
             <div className="mt-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald" />
-              <span className="text-xs font-sans text-offwhite/80">
-                Curated by Mylaram Shashank & Divyend Reddy
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-xs font-sans text-offwhite/85">
+                Curated by Mylaram Shashank &amp; Divyend Reddy
               </span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
             <div>
-              <span className="block text-[11px] font-sans font-semibold tracking-eyebrow uppercase text-emerald mb-3">
+              <span className="block text-xs font-sans font-semibold text-emerald-400 mb-3">
                 Pages
               </span>
               <ul className="space-y-2 text-offwhite/80 font-sans">
@@ -62,7 +62,7 @@ export function Footer() {
             </div>
 
             <div>
-              <span className="block text-[11px] font-sans font-semibold tracking-eyebrow uppercase text-emerald mb-3">
+              <span className="block text-xs font-sans font-semibold text-emerald-400 mb-3">
                 Connect
               </span>
               <ul className="space-y-2 text-offwhite/80 font-sans">
@@ -130,18 +130,18 @@ export function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <span className="block text-[11px] font-sans font-semibold tracking-eyebrow uppercase text-emerald mb-3">
+              <span className="block text-xs font-sans font-semibold text-emerald-400 mb-3">
                 Venlix Platform
               </span>
-              <p className="text-xs text-offwhite/80 leading-relaxed">
-                Spot the Event is built by Venlix, a visual-first way to hire video editors.
+              <p className="text-xs sm:text-sm text-offwhite/80 leading-relaxed max-w-[34ch]">
+                Spot the Event is built by Venlix, a visual-first platform for hiring video&nbsp;editors.
               </p>
               <a
                 href="https://venlix.tech"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleOutbound("venlix", "footer_venlix_link")}
-                className="mt-3 inline-flex items-center text-xs font-semibold text-emerald hover:underline"
+                className="mt-3 inline-flex items-center text-xs sm:text-sm font-semibold text-emerald-400 hover:underline"
               >
                 Explore Venlix &rarr;
               </a>
@@ -149,9 +149,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-offwhite/70 font-sans gap-4">
-          <p>© {new Date().getFullYear()} Spot the Event · Built with care by Venlix</p>
-          <p className="tracking-wide">Made in Hyderabad, Telangana</p>
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-offwhite/80 font-sans gap-4">
+          <p>© {new Date().getFullYear()} Spot the Event · Built by Venlix</p>
+          <p>Made in Hyderabad, Telangana</p>
         </div>
       </div>
     </footer>

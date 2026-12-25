@@ -50,22 +50,19 @@ export function SuggestSection() {
   return (
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-rule">
       <div className="max-w-xl">
-        <span className="text-[12px] font-sans font-semibold tracking-eyebrow uppercase text-slate block mb-1">
-          06 / SUGGEST AN EVENT
-        </span>
         <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
           Know an event that deserves the reel?
         </h2>
-        <p className="mt-3 text-sm font-sans text-slate leading-relaxed">
+        <p className="mt-3 text-sm sm:text-base font-sans text-slate leading-relaxed">
           Tell us the name of the upcoming hackathon, college fest, or meetup in Hyderabad. If it fits our editorial standards, it will be in the next reel.
         </p>
 
         {submitted ? (
-          <div className="mt-6 p-4 bg-emerald-100 border border-emerald/30 rounded-sm text-sm font-sans text-navy-900">
+          <div className="mt-6 p-4 bg-emerald-100 border border-emerald-800/20 rounded-2xl text-sm font-sans font-medium text-emerald-800">
             Got it. If it fits, it will be in the next reel.
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-2">
+          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-2.5">
             <div className="hidden" aria-hidden="true">
               <input
                 type="text"
@@ -80,12 +77,13 @@ export function SuggestSection() {
               value={eventName}
               onChange={(e) => setEventName(e.target.value)}
               placeholder="e.g. JNTUH HackQuest 2026"
+              aria-label="Upcoming event name"
               required
-              className="w-full sm:flex-1 h-12 min-h-[48px] px-5 bg-paper border border-rule text-navy-900 placeholder:text-slate-500/60 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-emerald focus:border-emerald shadow-xs"
+              className="w-full sm:flex-1 h-12 min-h-[48px] px-5 bg-paper border border-rule text-navy-900 placeholder:text-slate-500 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-emerald focus:border-emerald shadow-xs"
             />
             <button
               type="submit"
-              className="h-12 px-6 bg-navy-900 text-offwhite text-sm font-semibold rounded-full hover:bg-navy-800 active:scale-95 transition-all shrink-0 shadow-xs"
+              className="h-12 px-6 bg-navy-900 text-offwhite text-sm font-semibold rounded-full hover:bg-navy-800 active:scale-[0.98] transition-all shrink-0 shadow-xs"
             >
               Submit idea
             </button>

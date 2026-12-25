@@ -50,7 +50,7 @@ export function Header() {
         }}
       >
         <div
-          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-rule/90 bg-paper/95 backdrop-blur-md transition-all duration-300 ${
+          className={`pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-rule bg-paper transition-all duration-300 ${
             isScrolled
               ? "shadow-lg shadow-navy-900/10 border-navy-900/15"
               : "shadow-sm shadow-navy-900/5"
@@ -86,7 +86,7 @@ export function Header() {
                 >
                   {item.label}
                   {item.badge && (
-                    <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-600">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 leading-none">
                       {item.badge}
                     </span>
                   )}
@@ -121,7 +121,7 @@ export function Header() {
               rel="noopener noreferrer"
               onClick={handleWhatsApp}
               aria-label="Join Spot the Event WhatsApp Channel"
-              className="inline-flex items-center gap-1.5 h-8 px-3 sm:px-3.5 rounded-full bg-emerald text-white text-xs font-semibold hover:bg-emerald-600 active:scale-95 transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 h-8 px-3 sm:px-3.5 rounded-full bg-emerald text-white text-xs font-semibold hover:bg-emerald-800 active:scale-95 transition-all shadow-xs"
             >
               <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.299.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
@@ -155,11 +155,8 @@ export function Header() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-4 top-20 z-40 bg-paper/98 backdrop-blur-md rounded-2xl border border-rule shadow-xl p-4 animate-in fade-in zoom-in-95 duration-150">
+        <div className="md:hidden fixed inset-x-4 top-20 z-40 bg-paper rounded-2xl border border-rule shadow-xl p-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold tracking-eyebrow uppercase text-slate-500 px-3 py-1">
-              Navigation
-            </span>
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -178,7 +175,7 @@ export function Header() {
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span className="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-600">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 leading-none">
                       {item.badge}
                     </span>
                   )}
@@ -186,7 +183,7 @@ export function Header() {
               );
             })}
 
-            <div className="pt-3 mt-2 border-t border-rule flex items-center justify-between text-xs text-slate-500 px-3">
+            <div className="pt-3 mt-2 border-t border-rule flex items-center justify-between text-xs text-slate-600 px-3">
               <Link href="/saved" onClick={() => setMobileMenuOpen(false)} className="hover:text-navy-900 font-medium">
                 Saved Events
               </Link>

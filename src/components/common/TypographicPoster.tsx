@@ -97,11 +97,11 @@ export function TypographicPoster({
         </svg>
       </div>
 
-      <div className="flex items-center justify-between z-10">
-        <span className={`${isCompact ? "text-[10px]" : "text-[11px]"} font-sans font-semibold tracking-eyebrow uppercase text-emerald`}>
-          HYDERABAD · {type.toUpperCase()}
+      <div className="flex items-center justify-between gap-2 z-10">
+        <span className="text-[11px] font-sans font-semibold tracking-wider uppercase text-emerald-400">
+          Hyderabad · {type}
         </span>
-        <span className={`${isCompact ? "text-[10px] px-1.5 py-0.5" : "text-xs px-2 py-0.5"} font-sans font-medium text-offwhite/80 border border-offwhite/20 rounded-sm`}>
+        <span className="text-[11px] px-2 py-0.5 font-sans font-medium text-offwhite/90 border border-offwhite/25 rounded-full">
           {formatShortDate(date)}
         </span>
       </div>
@@ -120,7 +120,7 @@ export function TypographicPoster({
         </h3>
       </div>
 
-      <div className="flex items-center border-t border-offwhite/15 pt-2 z-10 text-[11px] font-sans text-offwhite/70">
+      <div className="flex items-center border-t border-offwhite/15 pt-2 z-10 text-xs font-sans text-offwhite/80">
         <span className="truncate w-full">{venue}</span>
       </div>
     </div>

@@ -73,7 +73,7 @@ export function StickyMobileActionBar({ event }: StickyMobileActionBarProps) {
             onClick={() => trackClick("instagram", event.id, "sticky_mobile_watch_reel")}
             className="h-12 px-4 shrink-0 rounded-full border border-navy-900/20 bg-paper text-navy-900 font-semibold text-xs flex items-center gap-1.5 shadow-xs active:scale-[0.98]"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="text-emerald-600">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="text-emerald">
               <path d="M8 5v14l11-7z" />
             </svg>
             <span>Reel</span>
@@ -88,7 +88,7 @@ export function StickyMobileActionBar({ event }: StickyMobileActionBarProps) {
           className={`flex-1 h-12 rounded-full font-semibold text-sm flex items-center justify-center transition-all shadow-md ${
             isEnded
               ? "bg-rule text-slate cursor-not-allowed"
-              : "bg-emerald text-white hover:bg-emerald-600 active:scale-[0.98]"
+              : "bg-emerald text-white hover:bg-emerald-800 active:scale-[0.98]"
           }`}
         >
           {isEnded ? "Registrations Closed" : "Register Now"}

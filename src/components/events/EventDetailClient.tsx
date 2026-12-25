@@ -47,7 +47,7 @@ function parseInlineFormatting(text: string): React.ReactNode[] {
           className="text-emerald hover:underline font-semibold inline-flex items-center gap-0.5 underline-offset-2 transition-colors"
         >
           <span>{label}</span>
-          <svg className="w-3.5 h-3.5 opacity-75 shrink-0 inline ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3.5 h-3.5 opacity-80 shrink-0 inline ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
         </a>
@@ -71,7 +71,7 @@ function parseInlineFormatting(text: string): React.ReactNode[] {
             className="text-emerald hover:underline font-semibold inline-flex items-center gap-0.5 underline-offset-2 transition-colors break-all"
           >
             <span>{cleanUrl}</span>
-            <svg className="w-3.5 h-3.5 opacity-75 shrink-0 inline ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-3.5 h-3.5 opacity-80 shrink-0 inline ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>
@@ -90,35 +90,39 @@ function renderDescriptionWithLinks(text: string) {
   const lines = text.split("\n");
 
   return (
-    <div className="space-y-2 font-sans text-[15px] sm:text-base text-navy-900/90 leading-relaxed sm:leading-7">
+    <div className="space-y-2.5 font-sans text-[15px] sm:text-base text-navy-900/90 leading-relaxed sm:leading-7 max-w-[54ch]">
       {lines.map((rawLine, lineIdx) => {
         const line = rawLine.trim();
 
         if (!line) {
-          return <div key={lineIdx} className="h-2" />;
+          return <div key={lineIdx} className="h-1.5" />;
         }
 
-        // Alert Callout (starts with ⚠️ or 🚨 or [ALERT])
+        // Important rule callout rendered as a flat full-border notice (no side-tab, no nested card)
         if (line.startsWith("⚠️") || line.startsWith("🚨") || line.startsWith("[ALERT]")) {
+          const cleanAlert = line.replace(/^(⚠️|🚨|\[ALERT\])\s*/, "");
           return (
             <div
               key={lineIdx}
-              className="my-3.5 p-4 sm:p-5 bg-amber-500/10 border-l-4 border-amber-500 rounded-r-xl text-amber-950 text-sm sm:text-base font-medium leading-relaxed shadow-2xs"
+              className="my-3.5 p-4 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-sm sm:text-base font-medium leading-relaxed flex items-start gap-2.5"
             >
-              {parseInlineFormatting(line)}
+              <svg className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+              </svg>
+              <div className="flex-1">{parseInlineFormatting(cleanAlert)}</div>
             </div>
           );
         }
 
-        // Section headings (e.g. "What We'll Cover:", "Event Highlights:", "Important Links:", etc.)
+        // Section headings (e.g. "Event Highlights:", "Important Links:", etc.)
         const isHeading = /^[A-Za-z0-9\s'&—/]+:$/.test(line) && !line.startsWith("•") && !line.startsWith("-") && line.length < 50;
         if (isHeading) {
           return (
             <h3
               key={lineIdx}
-              className="font-display font-bold text-navy-900 text-base sm:text-lg pt-4 pb-1.5 tracking-tight flex items-center gap-2"
+              className="font-display font-bold text-navy-900 text-base sm:text-lg pt-4 pb-1 tracking-tight flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-emerald shrink-0" aria-hidden="true" />
               <span>{line.replace(/:$/, "")}</span>
             </h3>
           );
@@ -128,8 +132,8 @@ function renderDescriptionWithLinks(text: string) {
         if (line.startsWith("•") || line.startsWith("-")) {
           const content = line.replace(/^[•-]\s*/, "");
           return (
-            <div key={lineIdx} className="flex items-start gap-2.5 py-1 text-[15px] sm:text-base leading-relaxed">
-              <span className="text-emerald font-bold mt-1 shrink-0 text-base leading-none">•</span>
+            <div key={lineIdx} className="flex items-start gap-2.5 py-0.5 text-[15px] sm:text-base leading-relaxed">
+              <span className="text-emerald font-bold mt-1 shrink-0 text-base leading-none" aria-hidden="true">•</span>
               <span className="flex-1">{parseInlineFormatting(content)}</span>
             </div>
           );
@@ -137,7 +141,7 @@ function renderDescriptionWithLinks(text: string) {
 
         // Default regular paragraph line
         return (
-          <p key={lineIdx} className="py-1 text-[15px] sm:text-base leading-relaxed">
+          <p key={lineIdx} className="py-0.5 text-[15px] sm:text-base leading-relaxed">
             {parseInlineFormatting(line)}
           </p>
         );
@@ -239,7 +243,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
             <TypeBadge type={event.type} />
             <StatusBadge status={status} label={deadlineLabel} />
             {event.verified && (
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-eyebrow uppercase text-emerald-600 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
                 Verified Organizer
               </span>
             )}
@@ -253,7 +257,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
             <span>
               Organized by <strong className="text-navy-900 font-bold">{event.organizer}</strong>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 bg-emerald-100/80 border border-emerald/30 px-3 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 bg-emerald-100/80 border border-emerald-800/20 px-3 py-1 rounded-full">
               <svg
                 width="13"
                 height="13"
@@ -261,7 +265,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.2"
-                className="text-emerald-600 shrink-0"
+                className="text-emerald-800 shrink-0"
                 aria-hidden="true"
               >
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -296,7 +300,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
               className={`h-11 px-6 rounded-full font-semibold text-sm flex items-center justify-center transition-all shadow-xs ${
                 isEnded
                   ? "bg-rule text-slate cursor-not-allowed"
-                  : "bg-emerald text-white hover:bg-emerald-600 active:scale-[0.98]"
+                  : "bg-emerald text-white hover:bg-emerald-800 active:scale-[0.98]"
               }`}
             >
               {isEnded ? "Registrations Closed" : "Register on Official Site \u2192"}
@@ -353,18 +357,18 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
 
       {/* "Why I featured this" - Shashank's Editorial Note */}
       {event.featured_note && (
-        <div className="mb-8 p-5 sm:p-6 bg-paper border-l-4 border-l-emerald border-y border-r border-rule rounded-2xl shadow-xs">
-          <span className="text-[11px] font-semibold tracking-eyebrow uppercase text-emerald-600 block mb-1">
-            WHY I FEATURED THIS · SHASHANK’S NOTE
-          </span>
-          <p className="text-sm sm:text-base text-navy-900 leading-relaxed italic">
+        <div className="mb-8 p-5 sm:p-6 bg-emerald-50 border border-emerald-800/15 rounded-2xl">
+          <h2 className="text-xs font-bold text-emerald-800 mb-1.5">
+            Why I featured this · Shashank&rsquo;s note
+          </h2>
+          <p className="text-sm sm:text-base text-navy-900 leading-relaxed italic max-w-[50ch]">
             &ldquo;{event.featured_note}&rdquo;
           </p>
         </div>
       )}
 
       {/* Key Facts in a 2-Column Definition List */}
-      <div className="mb-8 bg-paper border border-rule rounded-sm p-5 sm:p-7">
+      <div className="mb-10 bg-paper border border-rule rounded-2xl p-5 sm:p-7">
         <h2 className="font-display text-2xl font-bold text-navy-900 mb-4 pb-2 border-b border-rule">
           Key Facts
         </h2>
@@ -430,9 +434,9 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         </dl>
       </div>
 
-      {/* Description */}
-      <div className="mb-8 bg-paper border border-rule rounded-sm p-5 sm:p-7">
-        <h2 className="font-display text-2xl font-bold text-navy-900 mb-3 pb-2 border-b border-rule">
+      {/* Description (flat editorial flow so alert callouts are not nested inside another card) */}
+      <div className="mb-10 pt-2">
+        <h2 className="font-display text-2xl font-bold text-navy-900 mb-4 pb-2 border-b border-rule">
           About this event
         </h2>
         <div className="text-navy-900/90 leading-relaxed">
@@ -441,31 +445,31 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
       </div>
 
       {/* Utility Actions: Calendar, Share, WhatsApp */}
-      <div className="mb-12 p-5 bg-paper border border-rule rounded-sm">
-        <span className="text-[11px] font-sans font-semibold tracking-eyebrow uppercase text-slate block mb-3">
-          Share & Reminder
-        </span>
+      <div className="mb-12 p-5 sm:p-6 bg-paper border border-rule rounded-2xl">
+        <h2 className="font-display text-lg font-bold text-navy-900 mb-3">
+          Share &amp; Reminder
+        </h2>
         <div className="flex flex-wrap gap-2.5">
           <a
             href={getGoogleCalendarUrl(event)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackClick("calendar", event.id, "google_cal_link")}
-            className="h-10 px-3.5 bg-paper border border-rule hover:border-navy-900/40 rounded-sm text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
+            className="h-10 px-4 bg-paper border border-rule hover:border-navy-900/40 rounded-full text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
           >
             Google Calendar
           </a>
           <button
             type="button"
             onClick={handleWhatsAppShare}
-            className="h-10 px-3.5 bg-paper border border-rule hover:border-navy-900/40 rounded-sm text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
+            className="h-10 px-4 bg-paper border border-rule hover:border-navy-900/40 rounded-full text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
           >
             Share on WhatsApp
           </button>
           <button
             type="button"
             onClick={handleCopyLink}
-            className="h-10 px-3.5 bg-paper border border-rule hover:border-navy-900/40 rounded-sm text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
+            className="h-10 px-4 bg-paper border border-rule hover:border-navy-900/40 rounded-full text-xs font-sans font-semibold text-navy-900 transition-colors inline-flex items-center gap-1.5"
           >
             {shareCopied ? "Link Copied!" : "Copy Link"}
           </button>
@@ -475,9 +479,6 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
       {/* More Like This */}
       {relatedEvents.length > 0 && (
         <div className="border-t border-rule pt-8">
-          <span className="text-[12px] font-sans font-semibold tracking-eyebrow uppercase text-slate block mb-1">
-            MORE LIKE THIS
-          </span>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-navy-900 mb-4">
             Other upcoming opportunities
           </h2>

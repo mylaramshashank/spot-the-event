@@ -44,7 +44,7 @@ export function VenlixLogo({ variant = "mark", className = "", size = 28 }: Venl
           <span className="text-sm sm:text-base font-extrabold leading-tight tracking-tight text-navy-900 whitespace-nowrap">
             Spot the Event
           </span>
-          <span className="text-[10px] sm:text-xs font-semibold text-slate-500 lowercase tracking-normal whitespace-nowrap">
+          <span className="text-[11px] sm:text-xs font-semibold text-slate-600 lowercase tracking-normal whitespace-nowrap leading-tight">
             by venlix
           </span>
         </div>
@@ -60,7 +60,7 @@ export function VenlixLogo({ variant = "mark", className = "", size = 28 }: Venl
         <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-offwhite">
           Spot the Event
         </span>
-        <span className="text-xs uppercase font-semibold tracking-eyebrow text-offwhite/70">
+        <span className="text-xs font-semibold text-offwhite/80">
           An editorial initiative by Venlix
         </span>
       </div>

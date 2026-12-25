@@ -3,19 +3,25 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { EventItem } from "@/types";
-import { formatShortDate, getEventStatus, getDeadlineLabel, sanitizeExternalUrl } from "@/lib/utils";
+import { getEventStatus, getDeadlineLabel, sanitizeExternalUrl } from "@/lib/utils";
 import { StatusBadge, TypeBadge } from "../common/StatusBadge";
 import { isEventSaved, toggleSaveEventId, trackClick } from "@/lib/storage";
 
 interface EventCardRowProps {
   event: EventItem;
   showSaveButton?: boolean;
+  headingAs?: "h2" | "h3";
 }
 
-export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps) {
+export function EventCardRow({
+  event,
+  showSaveButton = true,
+  headingAs = "h3",
+}: EventCardRowProps) {
   const [saved, setSaved] = useState(false);
   const status = getEventStatus(event);
   const deadlineLabel = getDeadlineLabel(event);
+  const HeadingTag = headingAs;
 
   useEffect(() => {
     setSaved(isEventSaved(event.id));
@@ -39,16 +45,16 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
   };
 
   return (
-    <div className="group relative bg-paper border border-rule hover:border-navy-900/30 transition-all duration-200 rounded-2xl overflow-hidden mb-3.5 p-4 sm:p-5 shadow-xs hover:shadow-md">
+    <div className="group relative bg-paper border border-rule hover:border-navy-900/35 transition-colors duration-200 rounded-2xl overflow-hidden mb-3.5 p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left side: Date stamp + Event Meta */}
         <div className="flex items-start gap-4">
-          {/* Flat Navy Date Stamp with smooth curved corners */}
-          <div className="shrink-0 w-16 h-16 bg-navy-900 text-offwhite flex flex-col items-center justify-center rounded-xl border border-navy-700 active:scale-[0.97] transition-transform shadow-xs">
-            <span className="text-[10px] font-semibold tracking-eyebrow uppercase text-emerald">
+          {/* Flat Navy Date Stamp */}
+          <div className="shrink-0 w-16 h-16 bg-navy-900 text-offwhite flex flex-col items-center justify-center rounded-xl border border-navy-700">
+            <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-400 leading-none">
               {new Date(event.start_at).toLocaleDateString("en-IN", { month: "short", timeZone: "Asia/Kolkata" }).toUpperCase()}
             </span>
-            <span className="text-2xl font-bold leading-none mt-0.5 text-offwhite">
+            <span className="text-2xl font-bold leading-none mt-1 text-offwhite tabular-nums">
               {new Date(event.start_at).toLocaleDateString("en-IN", { day: "2-digit", timeZone: "Asia/Kolkata" })}
             </span>
           </div>
@@ -60,15 +66,15 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
               <StatusBadge status={status} label={deadlineLabel} />
             </div>
 
-            <h3 className="text-lg sm:text-xl font-bold text-navy-900 leading-snug group-hover:text-emerald-600 transition-colors">
+            <HeadingTag className="text-lg sm:text-xl font-bold text-navy-900 leading-snug group-hover:text-emerald transition-colors">
               <Link
                 href={`/events/${event.slug}`}
-                className="hover:text-emerald-600 transition-colors"
+                className="hover:text-emerald transition-colors"
               >
                 <span className="absolute inset-0" aria-hidden="true" />
                 {event.title}
               </Link>
-            </h3>
+            </HeadingTag>
 
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate">
               <span className="inline-flex items-center gap-1 font-semibold text-navy-900 bg-surface border border-rule px-2.5 py-0.5 rounded-full">
@@ -79,7 +85,7 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.2"
-                  className="text-emerald-600 shrink-0"
+                  className="text-emerald shrink-0"
                   aria-hidden="true"
                 >
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
@@ -92,7 +98,7 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
               {event.prize && (
                 <>
                   <span>·</span>
-                  <span className="text-emerald-600 font-semibold truncate max-w-[220px]">
+                  <span className="text-emerald font-semibold truncate max-w-[240px]">
                     {event.prize}
                   </span>
                 </>
@@ -108,9 +114,9 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
               type="button"
               onClick={handleSaveToggle}
               aria-label={saved ? "Unsave event" : "Save event"}
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${
+              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
                 saved
-                  ? "bg-navy-900 text-offwhite border-navy-900 scale-105"
+                  ? "bg-navy-900 text-offwhite border-navy-900"
                   : "border-rule text-slate hover:border-navy-900 hover:text-navy-900 bg-paper"
               }`}
             >
@@ -139,7 +145,7 @@ export function EventCardRow({ event, showSaveButton = true }: EventCardRowProps
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleRegisterClick}
-              className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs sm:text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-95 transition-all shadow-xs"
+              className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs sm:text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-[0.98] transition-all"
             >
               Register &rarr;
             </a>

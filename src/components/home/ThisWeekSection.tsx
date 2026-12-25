@@ -23,9 +23,6 @@ export function ThisWeekSection({ events }: ThisWeekSectionProps) {
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-rule">
       <div className="flex items-baseline justify-between mb-8">
         <div>
-          <span className="text-[12px] font-sans font-semibold tracking-eyebrow uppercase text-slate block mb-1">
-            01 / THIS WEEK
-          </span>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
             Upcoming on the board
           </h2>

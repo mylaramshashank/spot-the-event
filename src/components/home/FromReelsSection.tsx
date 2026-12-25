@@ -28,9 +28,6 @@ export function FromReelsSection({ events }: FromReelsSectionProps) {
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-rule">
       <div className="flex items-baseline justify-between mb-8">
         <div>
-          <span className="text-[12px] font-sans font-semibold tracking-eyebrow uppercase text-slate block mb-1">
-            03 / FROM THE REELS
-          </span>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
             Seen on @buildwithshashankk
           </h2>
@@ -65,32 +62,32 @@ export function FromReelsSection({ events }: FromReelsSectionProps) {
 
               <div className="p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-bold tracking-eyebrow uppercase text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
                     {evt.type}
                   </span>
                   <span className="text-slate text-xs">·</span>
                   <span className="text-slate text-xs font-medium truncate">{evt.venue_name.split(",")[0]}</span>
                 </div>
 
-                <p className="text-xs font-sans text-slate line-clamp-2 leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans text-slate line-clamp-2 leading-relaxed">
                   &ldquo;{evt.featured_note}&rdquo;
                 </p>
               </div>
             </div>
 
-            <div className="p-4 pt-0 sm:p-5 sm:pt-0 flex items-center justify-between border-t border-rule/50 mt-2 pt-3">
+            <div className="px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between border-t border-rule/60">
               <a
                 href={sanitizeExternalUrl(evt.reel_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleReelClick(evt.id)}
-                className="text-xs font-sans font-medium text-slate hover:text-navy-900 transition-colors"
+                className="text-xs font-sans font-semibold text-slate hover:text-navy-900 transition-colors"
               >
                 Watch reel &rarr;
               </a>
               <Link
                 href={`/events/${evt.slug}`}
-                className="inline-flex items-center justify-center h-8 px-3 rounded-sm bg-navy-900 text-offwhite text-xs font-sans font-semibold hover:bg-navy-700 transition-colors"
+                className="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-navy-900 text-offwhite text-xs font-sans font-semibold hover:bg-navy-800 transition-colors"
               >
                 Open event
               </Link>

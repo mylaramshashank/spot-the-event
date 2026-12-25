@@ -123,16 +123,13 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      {/* Page Header with high-intent search terms */}
+      {/* Page Header */}
       <div className="mb-6">
-        <span className="text-[12px] font-semibold tracking-eyebrow uppercase text-slate block mb-1">
-          CURATED HYDERABAD TECH BOARD
-        </span>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tight">
-          All Hyderabad Tech Events & Hackathons 2026
+          All Hyderabad Tech Events &amp; Hackathons
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-slate">
-          Verified hackathons, AI workshops, coding competitions, and developer meetups across Hyderabad (HITEC City, Gachibowli, T-Hub, MLRIT).
+        <p className="mt-2.5 text-sm sm:text-base text-slate max-w-[65ch] leading-relaxed">
+          Verified hackathons, AI workshops, coding competitions, and developer meetups across HITEC City, Gachibowli, T-Hub, and local campuses.
         </p>
       </div>
 
@@ -144,7 +141,8 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
             value={filters.searchQuery}
             onChange={(e) => setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))}
             placeholder="Search by title, venue, college..."
-            className="w-full h-11 pl-4 pr-10 bg-paper border border-rule text-navy-900 placeholder:text-slate-500/60 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-emerald focus:border-emerald shadow-xs"
+            aria-label="Search events by title, venue, or college"
+            className="w-full h-11 pl-4 pr-14 bg-paper border border-rule text-navy-900 placeholder:text-slate-500 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-emerald focus:border-emerald shadow-xs"
           />
           {filters.searchQuery && (
             <button
@@ -227,9 +225,9 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
               sortBy: prev.sortBy === "closing_soon" ? "soonest" : "closing_soon",
             }))
           }
-          className={`px-3.5 py-1.5 rounded-sm text-xs font-sans font-medium whitespace-nowrap transition-colors ${
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
             filters.sortBy === "closing_soon"
-              ? "bg-rust text-offwhite border border-rust"
+              ? "bg-rust text-white border border-rust"
               : "bg-paper border border-rule text-navy-900 hover:border-navy-900/40"
           }`}
         >
@@ -239,10 +237,10 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
 
       {/* Event list or Empty State */}
       {filteredEvents.length === 0 ? (
-        <div className="my-16 p-8 bg-paper border border-rule rounded-sm text-center max-w-lg mx-auto">
-          <p className="font-display text-2xl font-semibold text-navy-900 mb-2">
+        <div className="my-16 p-8 bg-paper border border-rule rounded-2xl text-center max-w-lg mx-auto">
+          <h2 className="font-display text-2xl font-semibold text-navy-900 mb-2">
             Nothing open right now.
-          </p>
+          </h2>
           <p className="text-sm font-sans text-slate mb-6">
             The next one usually lands on Sunday evening. Join the WhatsApp Channel so you never miss a drop.
           </p>
@@ -251,7 +249,7 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackClick("whatsapp", undefined, "empty_state_whatsapp")}
-            className="inline-flex items-center justify-center h-11 px-5 rounded-sm bg-emerald text-offwhite font-sans font-semibold text-xs tracking-wide hover:bg-emerald/90 active:scale-95 transition-all"
+            className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-emerald text-white font-sans font-semibold text-xs tracking-wide hover:bg-emerald-800 active:scale-[0.98] transition-all"
           >
             Join WhatsApp Channel &rarr;
           </a>
@@ -261,11 +259,11 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
           {Object.entries(grouped).map(([groupTitle, list]) => (
             <div key={groupTitle}>
               {/* Sticky week header */}
-              <div className="sticky top-14 z-20 py-2.5 bg-offwhite/95 backdrop-blur-none border-b border-rule mb-4 flex items-center justify-between">
-                <span className="text-xs font-sans font-semibold tracking-eyebrow uppercase text-navy-900">
+              <div className="sticky top-14 z-20 py-2.5 bg-offwhite border-b border-rule mb-4 flex items-center justify-between">
+                <h2 className="text-xs font-sans font-bold tracking-wider uppercase text-navy-900">
                   {groupTitle}
-                </span>
-                <span className="text-xs font-sans text-slate">
+                </h2>
+                <span className="text-xs font-sans text-slate font-medium">
                   {list.length} {list.length === 1 ? "event" : "events"}
                 </span>
               </div>

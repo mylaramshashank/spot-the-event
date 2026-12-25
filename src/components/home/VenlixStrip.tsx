@@ -10,7 +10,7 @@ export function VenlixStrip() {
 
   return (
     <div className="w-full py-6 px-4 border-t border-rule bg-offwhite text-center">
-      <p className="text-xs sm:text-sm font-sans text-slate">
+      <p className="text-sm font-sans text-slate">
         Spot the Event is built by{" "}
         <a
           href="https://venlix.tech"
@@ -21,7 +21,7 @@ export function VenlixStrip() {
         >
           Venlix
         </a>
-        , a visual-first way to hire video editors.
+        , a visual-first way to hire video&nbsp;editors.
       </p>
     </div>
   );
