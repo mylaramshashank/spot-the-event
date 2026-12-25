@@ -68,14 +68,14 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
           Hyderabad Hackathons &amp; Coding Competitions
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate max-w-[65ch] leading-relaxed">
-          Overnight sprints, cash prize pools up to ₹2.5 Lakhs, and verified student and developer hackathons across T-Hub, HITEC City, IIIT-H, and college campuses.
+          Overnight sprints, cash prize pools up to ₹5 Lakhs, and verified student and developer hackathons across T-Hub, HITEC City, IIIT-H, and college campuses.
         </p>
       </div>
 
       {/* Featured Next Hackathon Highlight Card */}
       {nextHackathon && (
         <div className="mb-10 bg-paper border border-navy-900/20 rounded-2xl overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-[360px_1fr]">
-          <div className="bg-white border-b lg:border-b-0 lg:border-r border-rule flex items-center justify-center">
+          <div className="bg-surface border-b lg:border-b-0 lg:border-r border-rule flex items-center justify-center min-w-0">
             <TypographicPoster
               title={nextHackathon.title}
               type={nextHackathon.type}
@@ -87,7 +87,7 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
             />
           </div>
 
-          <div className="p-5 sm:p-6 flex flex-col justify-between">
+          <div className="p-5 sm:p-6 flex flex-col justify-between min-w-0">
             <div>
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4 pb-3 border-b border-rule">
                 <div className="min-w-0">
@@ -114,20 +114,20 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
               </p>
 
               {/* Flat metadata strip (no nested boxes) */}
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 mb-5 border-y border-rule/70 text-xs sm:text-sm">
-                <div>
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 mb-5 border-y border-rule/70 text-xs sm:text-sm min-w-0">
+                <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Venue</dt>
                   <dd className="text-navy-900 font-bold mt-0.5 truncate">{nextHackathon.venue_name.split(",")[0]}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Prize Pool</dt>
                   <dd className="text-emerald font-bold mt-0.5 truncate">{nextHackathon.prize || "Prizes & Grants"}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Dates</dt>
                   <dd className="text-navy-900 font-bold mt-0.5">{formatShortDate(nextHackathon.start_at)}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Team Size</dt>
                   <dd className="text-navy-900 font-bold mt-0.5 truncate">{nextHackathon.team_size}</dd>
                 </div>

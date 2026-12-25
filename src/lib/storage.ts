@@ -6,7 +6,7 @@ import { getEventStatus, sanitizeExternalUrl } from "./utils";
 
 const EVENTS_KEY = "venlix_spot_events_v1";
 const SEED_VERSION_KEY = "venlix_spot_seed_version";
-const SEED_VERSION = "2026-12-25-open-only-v13";
+const SEED_VERSION = "2026-12-25-clean-digest-v14";
 const SAVED_KEY = "venlix_spot_saved_v1";
 const SUGGESTIONS_KEY = "venlix_spot_suggestions_v1";
 const CLICKS_KEY = "venlix_spot_clicks_v1";
@@ -363,9 +363,9 @@ export function generateWeeklyDigest(
 
   if (upcoming.length === 0) {
     return (
-      `🚀 *Spot the Event · Tech Updates*\n` +
+      `*Spot the Event · Tech Updates*\n` +
       `_No open events selected right now._\n\n` +
-      `Add an upcoming event or toggle checkboxes above to generate your WhatsApp Channel broadcast.`
+      `Add an upcoming event or select events above to generate your WhatsApp Channel update.`
     );
   }
 
@@ -382,27 +382,27 @@ export function generateWeeklyDigest(
       : `https://spot-the-event.vercel.app/events/${e.slug}`;
 
   if (mode === "compact") {
-    let text = `⚡ *Open Tech Events & Hackathons — Apply Now*\n`;
+    let text = `*Open Tech Events & Hackathons — Apply Now*\n`;
     text += `_Curated by @buildwithshashankk · Venlix_\n\n`;
 
     upcoming.forEach((e, idx) => {
       const deadlineStr = formatIstDate(e.deadline_at);
       text += `*${idx + 1}. ${e.title}*\n`;
       text += `Closes *${deadlineStr}* · ${e.fee_text}${e.prize ? ` · ${e.prize.split("+")[0].trim()}` : ""}\n`;
-      text += `🔗 ${eventUrl(e)}\n\n`;
+      text += `Link: ${eventUrl(e)}\n\n`;
     });
 
-    text += `All details: https://spot-the-event.vercel.app`;
+    text += `All events: https://spot-the-event.vercel.app`;
     if (includeChannelLink) {
-      text += `\nJoin Channel: ${WHATSAPP_CHANNEL_URL}`;
+      text += `\nWhatsApp Channel: ${WHATSAPP_CHANNEL_URL}`;
     }
     return text;
   }
 
   const headerTitle =
     mode === "urgent"
-      ? `⏳ *Closing Soon — Apply Before Deadlines End!*`
-      : `🚀 *Spot the Event · Open Tech Events & Hackathons*`;
+      ? `*Closing Soon — Apply Before Deadlines End*`
+      : `*Spot the Event · Open Tech Events & Hackathons*`;
 
   let text = `${headerTitle}\n`;
   text += `_Curated by @buildwithshashankk · Venlix_\n\n`;
@@ -414,16 +414,16 @@ export function generateWeeklyDigest(
     const typeLabel = e.type.charAt(0).toUpperCase() + e.type.slice(1);
 
     text += `*${idx + 1}. ${e.title}*\n`;
-    text += `🏷️ ${typeLabel} · *Closes ${deadlineStr}* (Event: ${startStr})\n`;
-    text += `📍 ${venueShort} · 👥 ${e.team_size}\n`;
-    text += `💰 ${e.fee_text}${e.prize ? ` · 🏆 *${e.prize}*` : ""}\n`;
-    text += `👉 Details & Register: ${eventUrl(e)}\n\n`;
+    text += `${typeLabel} | Closes *${deadlineStr}* (Event: ${startStr})\n`;
+    text += `Venue: ${venueShort} | Team: ${e.team_size}\n`;
+    text += `Fee: ${e.fee_text}${e.prize ? ` | Prize: *${e.prize}*` : ""}\n`;
+    text += `Details & Register: ${eventUrl(e)}\n\n`;
   });
 
-  text += `🔥 Share with your college & hackathon squads!\n`;
-  text += `🌐 Live Board: https://spot-the-event.vercel.app`;
+  text += `Share with your college & dev groups.\n`;
+  text += `All events: https://spot-the-event.vercel.app`;
   if (includeChannelLink) {
-    text += `\n📢 WhatsApp Channel: ${WHATSAPP_CHANNEL_URL}`;
+    text += `\nWhatsApp Channel: ${WHATSAPP_CHANNEL_URL}`;
   }
 
   return text;

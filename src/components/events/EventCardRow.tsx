@@ -48,13 +48,13 @@ export function EventCardRow({
     <div className="group relative bg-paper border border-rule hover:border-navy-900/35 transition-colors duration-200 rounded-2xl overflow-hidden mb-3.5 p-4 sm:p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         {/* Left side: Date stamp + Event Meta */}
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3.5 sm:gap-4 min-w-0 flex-1">
           {/* Flat Navy Date Stamp */}
-          <div className="shrink-0 w-16 h-16 bg-navy-900 text-offwhite flex flex-col items-center justify-center rounded-xl border border-navy-700">
+          <div className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 bg-navy-900 text-offwhite flex flex-col items-center justify-center rounded-xl border border-navy-700">
             <span className="text-[11px] font-bold tracking-wider uppercase text-emerald-400 leading-none">
               {new Date(event.start_at).toLocaleDateString("en-IN", { month: "short", timeZone: "Asia/Kolkata" }).toUpperCase()}
             </span>
-            <span className="text-2xl font-bold leading-none mt-1 text-offwhite tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold leading-none mt-1 text-offwhite tabular-nums">
               {new Date(event.start_at).toLocaleDateString("en-IN", { day: "2-digit", timeZone: "Asia/Kolkata" })}
             </span>
           </div>
@@ -66,7 +66,7 @@ export function EventCardRow({
               <StatusBadge status={status} label={deadlineLabel} />
             </div>
 
-            <HeadingTag className="text-lg sm:text-xl font-bold text-navy-900 leading-snug group-hover:text-emerald transition-colors">
+            <HeadingTag className="text-base sm:text-xl font-bold text-navy-900 leading-snug group-hover:text-emerald transition-colors break-words">
               <Link
                 href={`/events/${event.slug}`}
                 className="hover:text-emerald transition-colors"
@@ -76,8 +76,8 @@ export function EventCardRow({
               </Link>
             </HeadingTag>
 
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate">
-              <span className="inline-flex items-center gap-1 font-semibold text-navy-900 bg-surface border border-rule px-2.5 py-0.5 rounded-full">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-slate min-w-0">
+              <span className="inline-flex items-center gap-1 font-semibold text-navy-900 bg-surface border border-rule px-2.5 py-0.5 rounded-full max-w-full min-w-0">
                 <svg
                   width="12"
                   height="12"
@@ -91,30 +91,26 @@ export function EventCardRow({
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                {event.venue_name.split(",")[0]}
+                <span className="truncate">{event.venue_name.split(",")[0]}</span>
               </span>
-              <span>·</span>
-              <span>{event.fee_text}</span>
+              <span className="whitespace-nowrap font-medium text-navy-900/80">{event.fee_text}</span>
               {event.prize && (
-                <>
-                  <span>·</span>
-                  <span className="text-emerald font-semibold truncate max-w-[240px]">
-                    {event.prize}
-                  </span>
-                </>
+                <span className="text-emerald font-semibold truncate max-w-full sm:max-w-[360px]">
+                  {event.prize}
+                </span>
               )}
             </div>
           </div>
         </div>
 
         {/* Right side: Actions */}
-        <div className="relative z-10 flex items-center justify-between sm:justify-end gap-2.5 pt-3 sm:pt-0 border-t sm:border-t-0 border-rule/60">
+        <div className="relative z-10 flex items-center justify-between sm:justify-end gap-2.5 pt-3 sm:pt-0 border-t sm:border-t-0 border-rule/60 shrink-0">
           {showSaveButton && (
             <button
               type="button"
               onClick={handleSaveToggle}
               aria-label={saved ? "Unsave event" : "Save event"}
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+              className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                 saved
                   ? "bg-navy-900 text-offwhite border-navy-900"
                   : "border-rule text-slate hover:border-navy-900 hover:text-navy-900 bg-paper"
@@ -136,7 +132,7 @@ export function EventCardRow({
           )}
 
           {status === "ended" ? (
-            <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-surface text-slate border border-rule text-xs sm:text-sm font-semibold">
+            <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-surface text-slate border border-rule text-xs sm:text-sm font-semibold whitespace-nowrap">
               Registrations Closed
             </span>
           ) : (
@@ -145,7 +141,7 @@ export function EventCardRow({
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleRegisterClick}
-              className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs sm:text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs sm:text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-[0.98] transition-all whitespace-nowrap"
             >
               Register &rarr;
             </a>

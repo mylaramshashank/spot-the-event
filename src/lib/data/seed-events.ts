@@ -29,15 +29,12 @@ Event Highlights:
 • **36-Hour Offline Hackathon:** Hosted at **St. Peter's Engineering College (SPEC), Quthbullapur, Hyderabad** on **7–8 Jan 2027**, in association with **Microsoft AI Innovators Hub**.
 • **₹1 Lakh Prize Pool:** Cash prizes for winners, certificates for all participants, and mentorship from Microsoft AI Innovators Hub judges.
 • **9 Domains:** Agentic AI, Cybersecurity, ClimateTech, HealthTech, Robotics, SpaceTech, and Open Innovation (problem statements revealed after Day 1 inauguration).
-• **4 Evaluation Checkpoints:** Three progress reviews plus the final prototype judging round after code freeze.
-
-Important Links:
-• **Register on Unstop:** https://unstop.com/hackathons/originate-20-st-peters-engineering-college-spec-hyderabad-telangana-1835583`,
-    featured_note: "36-hour in-person international hackathon right in Hyderabad at St. Peter's Engineering College (SPEC) in association with Microsoft AI Innovators Hub — ₹1 Lakh prize pool and no upfront fee for abstract round!",
+• **4 Evaluation Checkpoints:** Three progress reviews plus the final prototype judging round after code freeze.`,
+    featured_note: '',
     verified: true,
     status: 'published',
     created_at: '2026-12-25T17:07:23+05:30',
-    updated_at: '2026-12-25T17:07:23+05:30',
+    updated_at: '2026-12-25T17:35:00+05:30',
   },
   {
     id: '550a0b00-a632-44c5-88d0-b42751bca987',
@@ -70,15 +67,14 @@ Event Highlights:
 • **₹40,000 Prizes + Fest Perks:** **₹20,000** Winner, **₹12,000** Runner-up, **₹8,000** 2nd Runner-up, certificates, **free access to all concerts & events**, and accommodation discounts.
 
 Important Links:
-• **Register on Unstop:** https://unstop.com/hackathons/dev-duel-elan-nvision-2027-iit-hyderabad-1845920
-• **Problem Statement:** https://docs.google.com/document/d/1B52qbf1PEThOkH3vMPAGGehCCZDDALFRtYUABhryKX4/edit?usp=sharing
-• **Rulebook:** https://docs.google.com/document/d/1JpkE6X6VFxXpWmC5rLYB4w9Oh-LZoJZKiZTlu-nHT7s/edit?usp=sharing
-• **Join Discord (Updates & Rooms):** https://discord.gg/XKYGuzbBb`,
-    featured_note: 'Elan & nVision 2027 hackathon by IIT Hyderabad! Replace campus WhatsApp/Google Form workflows to win ₹40,000 in prizes + complimentary concert passes. Closes 29 Dec!',
+• [Problem Statement (Google Doc)](https://docs.google.com/document/d/1B52qbf1PEThOkH3vMPAGGehCCZDDALFRtYUABhryKX4/edit?usp=sharing)
+• [Official Rulebook (Google Doc)](https://docs.google.com/document/d/1JpkE6X6VFxXpWmC5rLYB4w9Oh-LZoJZKiZTlu-nHT7s/edit?usp=sharing)
+• [Join Discord Server (Updates & Rooms)](https://discord.gg/XKYGuzbBb)`,
+    featured_note: '',
     verified: true,
     status: 'published',
     created_at: '2026-12-25T17:10:18+05:30',
-    updated_at: '2026-12-25T17:10:18+05:30',
+    updated_at: '2026-12-25T17:35:00+05:30',
   },
   {
     id: 'f28ab94e-8c96-4b7d-b9f8-df6917435db2',
@@ -116,15 +112,11 @@ Stages & Timelines:
 
 Rewards & Perks:
 • **Winner:** **₹3,00,000** cash prize | **Runner-Up:** **₹2,00,000** cash prize.
-• **EY Pre-Placement Interviews (PPIs):** All National Finalists considered for EY PPIs, plus People's Choice Award, mentoring, and certificates.
-
-Important Links:
-• **Register on Unstop:** https://unstop.com/competitions/crp-ey-techathon-70-ey-1839992?ref=CCUj0sKL
-• **Official EY Portal:** https://www.ey.com/en_in/techathon-7`,
-    featured_note: 'Flagship pan-India voice-first AI hackathon by EY with ₹5 Lakh cash prizes, EY Pre-Placement Interviews (PPIs), and 1–5 member cross-college teams. Registrations close 15 Jan 2027!',
+• **EY Pre-Placement Interviews (PPIs):** All National Finalists considered for EY PPIs, plus People's Choice Award, mentoring, and certificates.`,
+    featured_note: '',
     verified: true,
     status: 'published',
     created_at: '2026-12-25T17:03:55+05:30',
-    updated_at: '2026-12-25T17:03:55+05:30',
+    updated_at: '2026-12-25T17:35:00+05:30',
   },
 ];

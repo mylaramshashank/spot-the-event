@@ -1114,19 +1114,6 @@ export default function AdminPage() {
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-sans font-semibold uppercase tracking-eyebrow text-navy-900 mb-1">
-                &ldquo;Why I featured this&rdquo; Note (Shashank’s Voice)
-              </label>
-              <input
-                type="text"
-                value={form.featured_note}
-                onChange={(e) => setForm({ ...form, featured_note: e.target.value })}
-                placeholder="One personal sentence on why this is worth their weekend..."
-                className="w-full h-11 px-4 bg-offwhite border border-rule text-navy-900 text-sm font-sans rounded-sm focus:ring-2 focus:ring-emerald focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-sans font-semibold uppercase tracking-eyebrow text-navy-900 mb-1">
                 Full Description
               </label>
               <textarea

@@ -43,7 +43,7 @@ export function TypographicPoster({
       : "aspect-[21/9] sm:aspect-[24/9]";
 
   const useContain = isCompact || bannerShape !== "wide";
-  const containerBg = bannerShape === "ultrawide" || bannerShape === "og" ? "bg-[#0B0D10]" : "bg-white";
+  const containerBg = bannerShape === "ultrawide" || bannerShape === "og" ? "bg-[#0B0D10]" : "bg-surface";
 
   const safePoster = posterUrl ? sanitizeExternalUrl(posterUrl) : "#";
   const hasPoster = safePoster !== "#" && !imgError;

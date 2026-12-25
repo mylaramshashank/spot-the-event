@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
 
   const title = `${event.title} · Hyderabad Tech Event`;
   const cleanDesc = (event.featured_note || event.description || "")
+    .replace(/⚠️\s*/g, "")
+    .replace(/\*\*/g, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 155);

@@ -90,7 +90,7 @@ function renderDescriptionWithLinks(text: string) {
   const lines = text.split("\n");
 
   return (
-    <div className="space-y-2.5 font-sans text-[15px] sm:text-base text-navy-900/90 leading-relaxed sm:leading-7 max-w-[54ch]">
+    <div className="space-y-3 font-sans text-[15px] sm:text-base text-navy-900/90 leading-relaxed sm:leading-7 w-full">
       {lines.map((rawLine, lineIdx) => {
         const line = rawLine.trim();
 
@@ -355,20 +355,8 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         </div>
       </div>
 
-      {/* "Why I featured this" - Shashank's Editorial Note */}
-      {event.featured_note && (
-        <div className="mb-8 p-5 sm:p-6 bg-emerald-50 border border-emerald-800/15 rounded-2xl">
-          <h2 className="text-xs font-bold text-emerald-800 mb-1.5">
-            Why I featured this · Shashank&rsquo;s note
-          </h2>
-          <p className="text-sm sm:text-base text-navy-900 leading-relaxed italic max-w-[50ch]">
-            &ldquo;{event.featured_note}&rdquo;
-          </p>
-        </div>
-      )}
-
       {/* Key Facts in a 2-Column Definition List */}
-      <div className="mb-10 bg-paper border border-rule rounded-2xl p-5 sm:p-7">
+      <div className="mb-8 bg-paper border border-rule rounded-2xl p-5 sm:p-7">
         <h2 className="font-display text-2xl font-bold text-navy-900 mb-4 pb-2 border-b border-rule">
           Key Facts
         </h2>
@@ -434,12 +422,12 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         </dl>
       </div>
 
-      {/* Description (flat editorial flow so alert callouts are not nested inside another card) */}
-      <div className="mb-10 pt-2">
+      {/* Description */}
+      <div className="mb-8 bg-paper border border-rule rounded-2xl p-5 sm:p-7">
         <h2 className="font-display text-2xl font-bold text-navy-900 mb-4 pb-2 border-b border-rule">
           About this event
         </h2>
-        <div className="text-navy-900/90 leading-relaxed">
+        <div className="text-navy-900/90 leading-relaxed w-full">
           {renderDescriptionWithLinks(event.description)}
         </div>
       </div>
