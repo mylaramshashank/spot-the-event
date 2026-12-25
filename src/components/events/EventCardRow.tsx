@@ -95,7 +95,7 @@ export function EventCardRow({
               </span>
               <span className="whitespace-nowrap font-medium text-navy-900/80">{event.fee_text}</span>
               {event.prize && (
-                <span className="text-emerald font-semibold truncate max-w-full sm:max-w-[360px]">
+                <span className="text-emerald font-semibold min-w-0 break-words">
                   {event.prize}
                 </span>
               )}
