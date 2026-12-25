@@ -59,14 +59,12 @@ export function Hero({ openCount }: HeroProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleWhatsApp}
-                aria-label="Join Spot the Event WhatsApp Channel"
                 className="h-12 px-7 rounded-full bg-emerald text-white text-sm font-semibold tracking-wide hover:bg-emerald-800 active:scale-[0.98] transition-all shadow-sm inline-flex items-center justify-center gap-2"
               >
                 Join WhatsApp Channel &rarr;
               </a>
               <Link
                 href="/events"
-                aria-label="Explore Hyderabad Tech Events"
                 className="h-12 px-7 rounded-full bg-navy-900 text-offwhite text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-[0.98] transition-all shadow-sm inline-flex items-center justify-center"
               >
                 Explore Events &rarr;
