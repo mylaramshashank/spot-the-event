@@ -157,4 +157,39 @@ Important Links:
     created_at: '2026-12-28T17:18:00+05:30',
     updated_at: '2026-12-28T17:18:00+05:30',
   },
+  {
+    id: 'c3a91e42-4d7b-48c2-9b1f-7a82e5d40913',
+    slug: 'zoho-developer-community-hackathon-2026',
+    title: 'Zoho Developer Community Hackathon 2026',
+    type: 'hackathon',
+    start_at: '2027-01-04T00:00:00+05:30',
+    end_at: '2027-01-31T23:59:00+05:30',
+    venue_name: 'Online (Global Virtual Hackathon)',
+    venue_map_url: '',
+    city: 'Global (Online)',
+    mode: 'online',
+    fee_text: 'Free',
+    is_free: true,
+    eligibility: 'Solo developers or teams up to 3 (18+; no Zoho employees or restricted regions)',
+    team_size: '1–3 Members',
+    prize: '$1,000 Prizes + Zoho Merch, YouTube Showcase & Certificates',
+    organizer: 'Zoho Developer Community',
+    register_url: 'https://community.zoho.com/developer/hackathon/2026/',
+    deadline_at: '2027-01-03T23:59:00+05:30',
+    reel_url: '',
+    reel_code: '13',
+    poster_url: '/posters/zoho-developer-community-hackathon-2026.png',
+    description: `⚠️ **TEST ACCOUNT & DEADLINE RULE:** Free registration closes **3 Jan 2027** (or earlier if spots fill). Only projects built inside Zoho's dedicated **Zoho One test account** qualify — **export copies before access is revoked** after **31 Jan 2027**.
+
+Event Highlights:
+• **Development Window (4–31 Jan 2027):** Global online hackathon for **solo developers or teams of up to 3**.
+• **9 Developer Categories:** Build across **Zoho Creator, CRM, Cliq, Catalyst, Extensions, SalesIQ Zobot, IoT, Vertical Studio**, and **Zia Agents**.
+• **Prizes & Perks:** **$1,000** prize pool + **Zoho merch** for top 3 overall winners, merch for top 2 per category, **YouTube showcase**, and certificates for valid submissions.
+• **Support & Marketplace:** Questions go to **zdc@zohocorp.com**; finished projects can be submitted via your own account for **Zoho Marketplace** review.`,
+    featured_note: '',
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-28T17:25:00+05:30',
+    updated_at: '2026-12-28T17:25:00+05:30',
+  },
 ];
