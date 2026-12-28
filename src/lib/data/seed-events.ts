@@ -192,4 +192,42 @@ Event Highlights:
     created_at: '2026-12-28T17:25:00+05:30',
     updated_at: '2026-12-28T17:25:00+05:30',
   },
+  {
+    id: 'a7e49c18-3b5a-4d12-8e4f-1c6b9a2e7d04',
+    slug: 'proof-of-work-ai-career-mixer-hyderabad',
+    title: 'Proof of Work: AI Career Mixer, Hyderabad',
+    type: 'meetup',
+    start_at: '2027-01-09T10:00:00+05:30',
+    end_at: '2027-01-09T13:00:00+05:30',
+    venue_name: 'Hyderabad, Telangana (Exact venue revealed upon approval)',
+    venue_map_url: '',
+    city: 'Hyderabad',
+    mode: 'in_person',
+    fee_text: 'Free (Approval Required · 120 Seats)',
+    is_free: true,
+    eligibility: 'Pre-final/final-year students, working professionals & AI builders',
+    team_size: 'Individual',
+    prize: '',
+    organizer: "The AI Builders × React Hyderabad × Masters' Union",
+    register_url: 'https://luma.com/the-75zz?tk=ylUw9Y',
+    deadline_at: '2027-01-09T09:30:00+05:30',
+    reel_url: '',
+    reel_code: '14',
+    poster_url: '/posters/proof-of-work-ai-career-mixer-hyderabad.jpg',
+    description: `⚠️ **SEAT & APPROVAL RULE:** Free entry, **limited to 120 seats**, and **subject to host approval** — exact Hyderabad venue address is revealed once your registration is approved.
+
+Event Highlights:
+• **3-Hour Practical Mixer (10:00 AM – 1:00 PM):** Jointly hosted by **The AI Builders**, **React Hyderabad**, and **Masters' Union** — focused on what to build, how to show it, and what gets AI talent shortlisted.
+• **Live Project Teardown (11:35 AM):** **Three attendees' projects** reviewed live on stage, alongside sessions on AI career roadmaps and recruiter shortlisting.
+• **Speaker:** **Divyashish Jindal** (Associate Director, Data Science & AI at Masters' Union; IIT Delhi alumnus, ex-Amazon & Doubtnut), with more builders and hiring leaders TBA.
+• **Snacks & Networking (12:00 PM):** Open networking, snacks, and group picture with Hyderabad AI builders.
+
+Important Links:
+• [The AI Builders Event Hub](https://luma.com/the_ai_builders)`,
+    featured_note: '',
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-28T17:28:00+05:30',
+    updated_at: '2026-12-28T17:28:00+05:30',
+  },
 ];
