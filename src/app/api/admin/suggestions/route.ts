@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { jsonNoStore, requireAdminSession } from "@/lib/admin-auth";
+import { getEmailConfigStatus, sendSuggestionNotification } from "@/lib/email";
 import { getSupabaseAdminClient, isUuid } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +29,71 @@ export async function GET(req: NextRequest) {
     return jsonNoStore({ error: error.message }, { status: 500 });
   }
 
-  return jsonNoStore({ configured: true, suggestions: data || [] });
+  return jsonNoStore({
+    configured: true,
+    suggestions: data || [],
+    emailConfig: getEmailConfigStatus(),
+  });
+}
+
+export async function POST(req: NextRequest) {
+  const denied = requireAdminSession(req);
+  if (denied) return denied;
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return jsonNoStore({ error: "Invalid request payload." }, { status: 400 });
+  }
+
+  const action =
+    body && typeof body === "object" && !Array.isArray(body)
+      ? (body as Record<string, unknown>).action
+      : null;
+
+  if (action !== "test_email") {
+    return jsonNoStore({ error: "Unsupported action." }, { status: 400 });
+  }
+
+  const emailStatus = getEmailConfigStatus();
+  if (!emailStatus.configured) {
+    return jsonNoStore(
+      {
+        delivered: false,
+        error: "RESEND_API_KEY is not configured in environment variables yet.",
+        emailConfig: emailStatus,
+      },
+      { status: 400 }
+    );
+  }
+
+  const result = await sendSuggestionNotification({
+    name: "Test Notification · Spot the Event",
+    is_free: true,
+    url: "https://spot-the-event.vercel.app/suggest",
+    date_text: "Test Dispatch",
+    organizer: "Spot the Event Admin",
+    college: "Venlix Test",
+    contact: emailStatus.recipient,
+  });
+
+  if (!result.delivered) {
+    return jsonNoStore(
+      {
+        delivered: false,
+        error: "Email provider rejected the test email. Check RESEND_API_KEY and recipient email.",
+        emailConfig: emailStatus,
+      },
+      { status: 502 }
+    );
+  }
+
+  return jsonNoStore({
+    delivered: true,
+    recipient: emailStatus.recipient,
+    emailConfig: emailStatus,
+  });
 }
 
 export async function PATCH(req: NextRequest) {

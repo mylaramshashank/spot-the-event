@@ -48,6 +48,12 @@ export default function AdminPage() {
   const [digestText, setDigestText] = useState("");
   const [digestCopied, setDigestCopied] = useState(false);
   const [isCleaningClosed, setIsCleaningClosed] = useState(false);
+  const [emailConfig, setEmailConfig] = useState<{ configured: boolean; recipient: string }>({
+    configured: false,
+    recipient: "mylaramshashank@gmail.com",
+  });
+  const [isSendingTestEmail, setIsSendingTestEmail] = useState(false);
+  const [testEmailNotice, setTestEmailNotice] = useState("");
   const [dbMode, setDbMode] = useState<"checking" | "supabase" | "local">("checking");
   const [statusNotice, setStatusNotice] = useState("");
   const [isSaving, setIsSaving] = useState(false);
@@ -112,6 +118,12 @@ export default function AdminPage() {
         if (sugRes.ok) {
           const sugData = await sugRes.json();
           setSuggestions(Array.isArray(sugData.suggestions) ? sugData.suggestions : []);
+          if (sugData.emailConfig && typeof sugData.emailConfig.configured === "boolean") {
+            setEmailConfig({
+              configured: sugData.emailConfig.configured,
+              recipient: sugData.emailConfig.recipient || "mylaramshashank@gmail.com",
+            });
+          }
         }
         if (anaRes.ok) {
           const anaData = await anaRes.json();
@@ -544,6 +556,34 @@ export default function AdminPage() {
       await fetch(`/api/admin/suggestions?id=${encodeURIComponent(id)}`, { method: "DELETE" });
     }
     await loadData();
+  };
+
+  const handleSendTestEmail = async () => {
+    setIsSendingTestEmail(true);
+    setTestEmailNotice("");
+    try {
+      const res = await fetch("/api/admin/suggestions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "test_email" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.emailConfig && typeof data.emailConfig.configured === "boolean") {
+        setEmailConfig({
+          configured: data.emailConfig.configured,
+          recipient: data.emailConfig.recipient || "mylaramshashank@gmail.com",
+        });
+      }
+      if (res.ok && data.delivered) {
+        setTestEmailNotice(`Test email sent to ${data.recipient || emailConfig.recipient}. Check inbox or spam.`);
+      } else {
+        setTestEmailNotice(data?.error || "Email not sent. Make sure RESEND_API_KEY is added in Vercel.");
+      }
+    } catch {
+      setTestEmailNotice("Network error while testing email delivery.");
+    } finally {
+      setIsSendingTestEmail(false);
+    }
   };
 
   const rebuildDigest = (
@@ -1148,6 +1188,44 @@ export default function AdminPage() {
       {/* TAB 3: SUGGESTIONS QUEUE */}
       {activeTab === "suggestions" && (
         <div className="space-y-4">
+          <div className="bg-paper border border-rule p-4 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span
+                  className={`px-2 py-0.5 rounded text-xs font-sans font-semibold ${
+                    emailConfig.configured
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-rust/10 text-rust"
+                  }`}
+                >
+                  {emailConfig.configured ? "Email Alerts Active" : "Email Key Missing"}
+                </span>
+                <span className="text-xs font-sans font-semibold text-navy-900">
+                  {emailConfig.recipient}
+                </span>
+              </div>
+              <p className="text-xs font-sans text-slate">
+                {emailConfig.configured
+                  ? "Every new /suggest submission triggers an instant email alert to your Gmail."
+                  : "Add RESEND_API_KEY in Vercel Environment Variables (free at resend.com) and redeploy to activate instant Gmail alerts."}
+              </p>
+              {testEmailNotice && (
+                <p className="text-xs font-sans font-semibold text-navy-900">
+                  {testEmailNotice}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={isSendingTestEmail}
+              onClick={handleSendTestEmail}
+              className="px-3.5 py-2 bg-navy-900 text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-navy-800 transition-colors shrink-0 disabled:opacity-50"
+            >
+              {isSendingTestEmail ? "Sending..." : "Send Test Email"}
+            </button>
+          </div>
+
           <p className="text-xs font-sans text-slate">
             Community submissions submitted via /suggest. Review and approve into a draft event.
           </p>

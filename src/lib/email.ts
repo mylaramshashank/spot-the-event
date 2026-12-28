@@ -28,13 +28,29 @@ function getSafeHttpHref(rawUrl: string): string | null {
   }
 }
 
+const DEFAULT_NOTIFICATION_EMAIL = "mylaramshashank@gmail.com";
+const DEFAULT_FROM_EMAIL = "Spot the Event <onboarding@resend.dev>";
+
+export function getEmailConfigStatus(): { configured: boolean; recipient: string } {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const recipient = process.env.NOTIFICATION_EMAIL?.trim() || DEFAULT_NOTIFICATION_EMAIL;
+  return {
+    configured: Boolean(apiKey && apiKey !== "re_your_api_key_here"),
+    recipient,
+  };
+}
+
 export async function sendSuggestionNotification(data: SuggestionEmailPayload): Promise<{
   delivered: boolean;
   reason?: string;
 }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const toEmail = process.env.NOTIFICATION_EMAIL?.trim() || "mylaramshashank@gmail.com";
-  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || "Spot the Event <onboarding@resend.dev>";
+  const toEmail = process.env.NOTIFICATION_EMAIL?.trim() || DEFAULT_NOTIFICATION_EMAIL;
+  const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
+  const replyToEmail =
+    data.contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact.trim())
+      ? stripHeaderControls(data.contact.trim())
+      : undefined;
 
   const cleanName = stripHeaderControls(data.name).slice(0, 120);
   const priceLabel = data.is_free ? "FREE" : `PAID (${data.price || "Price specified"})`;
@@ -115,7 +131,12 @@ export async function sendSuggestionNotification(data: SuggestionEmailPayload): 
             }
           </div>
           <div class="footer">
-            Submitted via <strong>Spot the Event</strong> by Venlix. Review and approve in your Admin Console.
+            Submitted via <strong>Spot the Event</strong> by Venlix.
+            <div style="margin-top: 14px;">
+              <a href="https://spot-the-event.vercel.app/admin" style="display: inline-block; background: #047857; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 99px;">
+                Review in Admin Console &rarr;
+              </a>
+            </div>
           </div>
         </div>
       </body>
@@ -133,7 +154,7 @@ Organizer: ${data.organizer}
 College: ${data.college || "N/A"}
 Contact: ${data.contact || "N/A"}
 
-Review it in your Admin Console!
+Review in Admin Console: https://spot-the-event.vercel.app/admin
   `.trim();
 
   if (!apiKey || apiKey === "re_your_api_key_here") {
@@ -159,14 +180,17 @@ Review it in your Admin Console!
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
+        ...(replyToEmail ? { reply_to: replyToEmail } : {}),
         subject,
         html: htmlBody,
         text: textBody,
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!res.ok) {
-      console.error("[Email] Resend API rejected request with status:", res.status);
+      const errDetail = (await res.text().catch(() => "")).slice(0, 200);
+      console.error("[Email] Resend API rejected request:", res.status, errDetail);
       return { delivered: false, reason: "delivery_failed" };
     }
 
