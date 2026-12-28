@@ -119,4 +119,42 @@ Rewards & Perks:
     created_at: '2026-12-25T17:03:55+05:30',
     updated_at: '2026-12-25T17:35:00+05:30',
   },
+  {
+    id: '8f3c2e14-7b4d-4c89-a2e1-9d4f6a12c380',
+    slug: 'aws-quick-user-group-hyderabad-meetup-1',
+    title: 'AWS Quick User Group – Hyderabad, Meetup 1',
+    type: 'meetup',
+    start_at: '2027-03-18T14:00:00+05:30',
+    end_at: '2027-03-18T18:00:00+05:30',
+    venue_name: 'Amazon Hyderabad Campus (HYD13), Financial District, Nanakramguda, Hyderabad',
+    venue_map_url: 'https://www.google.com/maps/search/?api=1&query=17.420185699999998%2C78.3454598&query_place_id=ChIJj0euf4eTyzsR76I4BGxB7wA',
+    city: 'Hyderabad',
+    mode: 'in_person',
+    fee_text: 'Free (Approval Required)',
+    is_free: true,
+    eligibility: 'Open to builders in AWS Quick, Agentic AI & Generative BI (host approval required)',
+    team_size: 'Individual',
+    prize: '',
+    organizer: 'AWS Quick User Group Hyderabad',
+    register_url: 'https://luma.com/5r37fr4b?tk=YI36sM',
+    deadline_at: '2027-03-18T13:30:00+05:30',
+    reel_url: '',
+    reel_code: '12',
+    poster_url: '/posters/aws-quick-user-group-hyderabad-meetup-1.jpg',
+    description: `⚠️ **AMAZON CAMPUS ENTRY RULE:** Hosted inside **Amazon Hyderabad Campus (HYD13), Nanakramguda** — registration is **subject to host approval**. Arrive **30 minutes early (1:30 PM)** for security check-in with a **Government-issued Photo ID** and your **laptop**.
+
+Event Highlights:
+• **Amazon HYD13 Venue:** First Hyderabad meetup inside **Amazon Hyderabad Campus (HYD13)**, Paayilis Rd, Financial District, Nanakramguda (**Nearest Metro: Raidurg**).
+• **Focus Areas:** Hands-on sessions for builders working with **AWS Quick**, **Agentic AI**, and **Generative BI**.
+• **Schedule (2:00 PM – 6:00 PM IST):** Networking & Icebreaker → Two Customer Stories → **What's New with AWS Quick (AWS Speaker)** → **Quick Specialist Panel** → Wrap-up.
+• **Security & Arrival:** Check in at **Amazon reception** for your visitor badge and wait for an AWS host to escort you.
+
+Important Links:
+• [AWS Quick User Group LinkedIn Group](https://www.linkedin.com/groups/40617791/)`,
+    featured_note: '',
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-28T17:18:00+05:30',
+    updated_at: '2026-12-28T17:18:00+05:30',
+  },
 ];
