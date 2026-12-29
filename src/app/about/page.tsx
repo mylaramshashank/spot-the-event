@@ -61,8 +61,8 @@ export default function AboutPage() {
             <span className="text-xs sm:text-sm text-slate">Free vs paid pricing, approval rules, student/team requirements, and prize pool notes as listed officially.</span>
           </li>
           <li className="bg-offwhite border border-rule rounded-xl p-3.5">
-            <strong className="block text-navy-900 mb-0.5">Freshness &amp; corrections</strong>
-            <span className="text-xs sm:text-sm text-slate">Each event displays its last-updated timestamp and a Report Incorrect Info button for fast updates.</span>
+            <strong className="block text-navy-900 mb-0.5">Corrections &amp; updates</strong>
+            <span className="text-xs sm:text-sm text-slate">Each event includes a Report Incorrect Info button so outdated dates, fees, or links can be flagged for fast updates.</span>
           </li>
         </ul>
       </div>

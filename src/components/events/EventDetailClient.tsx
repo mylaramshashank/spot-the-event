@@ -9,7 +9,6 @@ import {
   formatDate,
   formatDeadlineIST,
   formatEventDateRange,
-  formatLastVerifiedIST,
   getDeadlineLabel,
   getEventGeoBadge,
   getEventStatus,
@@ -189,7 +188,6 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
   const geoBadge = getEventGeoBadge(event);
   const regPlatform = getRegisterPlatformLabel(event.register_url);
   const regMethod = getRegistrationMethodLabel(event);
-  const lastVerifiedText = formatLastVerifiedIST(event.updated_at);
 
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -506,41 +504,6 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         <div className="text-navy-900/90 leading-relaxed w-full">
           {renderDescriptionWithLinks(event.description)}
         </div>
-      </div>
-
-      {/* Verification Record & Freshness */}
-      <div className="mb-8 bg-paper border border-rule rounded-2xl p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-rule">
-          <h2 className="font-display text-lg font-bold text-navy-900">
-            Listing Verification Record
-          </h2>
-          <span className="text-xs font-medium text-slate">
-            Last updated: <strong className="text-navy-900">{lastVerifiedText}</strong>
-          </span>
-        </div>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-          <div className="bg-offwhite border border-rule rounded-xl p-3">
-            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Organizer Source</dt>
-            <dd className="text-navy-900 font-semibold mt-0.5 truncate">{event.organizer}</dd>
-          </div>
-          <div className="bg-offwhite border border-rule rounded-xl p-3">
-            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Registration Domain</dt>
-            <dd className="text-emerald-800 font-semibold mt-0.5">Checked · {regPlatform}</dd>
-          </div>
-          <div className="bg-offwhite border border-rule rounded-xl p-3">
-            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Format &amp; Mode</dt>
-            <dd className="text-navy-900 font-semibold mt-0.5">{geoBadge}</dd>
-          </div>
-          <div className="bg-offwhite border border-rule rounded-xl p-3">
-            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Editorial Review</dt>
-            <dd className="text-emerald-800 font-semibold mt-0.5">
-              {event.verified ? "Reviewed by Spot the Event" : "Community submitted"}
-            </dd>
-          </div>
-        </dl>
-        <p className="mt-3 text-xs text-slate leading-relaxed">
-          Details are reviewed from the official registration page prior to publishing. Organizers may update schedules, fees, or capacity at any time — confirm final rules on <strong>{regPlatform}</strong> before registering.
-        </p>
       </div>
 
       {/* Utility Actions: Calendar, Share, WhatsApp, Report Correction */}
