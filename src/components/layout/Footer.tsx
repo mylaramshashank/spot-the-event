@@ -58,6 +58,11 @@ export function Footer() {
                     Suggest an Event
                   </Link>
                 </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-offwhite transition-colors">
+                    Privacy Notice
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -119,11 +124,6 @@ export function Footer() {
                 <li>
                   <Link href="/about" className="hover:text-offwhite transition-colors">
                     About Venlix
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/privacy" className="hover:text-offwhite transition-colors">
-                    Privacy Notice
                   </Link>
                 </li>
               </ul>
