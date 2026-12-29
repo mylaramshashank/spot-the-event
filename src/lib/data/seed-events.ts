@@ -230,4 +230,39 @@ Important Links:
     created_at: '2026-12-28T17:28:00+05:30',
     updated_at: '2026-12-28T17:28:00+05:30',
   },
+  {
+    id: 'd9b24f61-5e3c-4a81-9f2d-8c1a6e7b3501',
+    slug: 'innovation-day-2027-iit-hyderabad',
+    title: 'Innovation Day 2027 @ IIT Hyderabad (FREE Entry)',
+    type: 'conference',
+    start_at: '2027-01-09T09:00:00+05:30',
+    end_at: '2027-01-09T17:00:00+05:30',
+    venue_name: 'Convention Center (CCE), IIT Hyderabad, Kandi, Telangana 502329',
+    venue_map_url: 'https://maps.google.com/?q=Convention+Center+IIT+Hyderabad+Kandi+Telangana',
+    city: 'Hyderabad',
+    mode: 'in_person',
+    fee_text: 'FREE (E-Ticket Required)',
+    is_free: true,
+    eligibility: 'Open to students, colleges, startups, entrepreneurs & industry leaders',
+    team_size: 'Individual',
+    prize: '',
+    organizer: 'Dean Innovation & E-Cell, IIT Hyderabad',
+    register_url: 'https://allevents.in/hyderabad/innovation-day-2027-iith-tickets/80004273416093',
+    deadline_at: '2027-01-09T09:00:00+05:30',
+    reel_url: '',
+    reel_code: '15',
+    poster_url: '/posters/innovation-day-2027-iit-hyderabad.jpg',
+    description: `⚠️ **FREE ENTRY · IIT HYDERABAD CAMPUS:** **100% free registration** — claim your **e-ticket** online before attending (**just show up and scan** at **Convention Center / CCE, IIT Hyderabad** on **9 Jan 2027**, **9:00 AM – 5:00 PM IST**).
+
+Event Highlights:
+• **IIT Hyderabad Flagship Showcase:** Hosted by **Dean Innovation & E-Cell, IIT Hyderabad** under **RISE@IITs** (with Wadhwani Innovation Centre, iTIC & IIC).
+• **Live Product Demos & Research:** Hands-on showcases of breakthrough student and faculty products built right inside **IIT Hyderabad**.
+• **Industry Panels & Startup Networking:** Candid panel discussions with eminent industry leaders, startups, entrepreneurs, and fellow Hyderabad colleges.
+• **Full-Day In-Person Event:** **Saturday, 9 Jan 2027 (9:00 AM – 5:00 PM IST)** — free entry for all registered e-ticket holders.`,
+    featured_note: '',
+    verified: true,
+    status: 'published',
+    created_at: '2026-12-29T21:30:00+05:30',
+    updated_at: '2026-12-29T21:30:00+05:30',
+  },
 ];
