@@ -25,8 +25,8 @@ export default function CommunityPage() {
 
   const faqs = [
     {
-      q: "Is the WhatsApp Channel completely free?",
-      a: "Yes, 100% free. No paid tiers, no subscription models.",
+      q: "Is the WhatsApp Channel free to join?",
+      a: "Yes — joining the WhatsApp Channel is free with no subscriptions. Individual events listed inside may be free or paid depending on the organizer.",
     },
     {
       q: "Can other members or organizers see my phone number?",
@@ -57,10 +57,10 @@ export default function CommunityPage() {
       {/* Main CTA Block */}
       <div className="bg-navy-900 text-offwhite p-6 sm:p-8 rounded-3xl border border-navy-700 mb-12">
         <h2 className="text-2xl sm:text-3xl font-extrabold text-offwhite mb-3">
-          Join 4,200+ Hyderabad engineering students
+          Join 110+ builders on the WhatsApp Channel
         </h2>
         <p className="text-sm sm:text-base text-offwhite/85 leading-relaxed mb-6 max-w-[60ch]">
-          Be the first to get registration links before reels hit the Instagram algorithm.
+          Get direct links to Hyderabad tech events, hackathons, and notable online sprints — curated from @buildwithshashankk before reels hit the algorithm.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">

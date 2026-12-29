@@ -5,7 +5,18 @@ import Link from "next/link";
 import { EventItem } from "@/types";
 import { isEventSaved, toggleSaveEventId, trackClick } from "@/lib/storage";
 import { useLiveEvents } from "@/lib/useLiveEvents";
-import { formatDate, formatTime, getEventStatus, getDeadlineLabel, sanitizeExternalUrl } from "@/lib/utils";
+import {
+  formatDate,
+  formatDeadlineIST,
+  formatEventDateRange,
+  formatLastVerifiedIST,
+  getDeadlineLabel,
+  getEventGeoBadge,
+  getEventStatus,
+  getRegisterPlatformLabel,
+  getRegistrationMethodLabel,
+  sanitizeExternalUrl,
+} from "@/lib/utils";
 import { StatusBadge, TypeBadge } from "@/components/common/StatusBadge";
 import { TypographicPoster } from "@/components/common/TypographicPoster";
 import { StickyMobileActionBar } from "@/components/events/StickyMobileActionBar";
@@ -151,9 +162,16 @@ function renderDescriptionWithLinks(text: string) {
 }
 
 export function EventDetailClient({ event: initialEvent, allEvents: initialAllEvents }: EventDetailClientProps) {
-  const { events: liveEvents } = useLiveEvents();
+  const { events: liveEvents } = useLiveEvents(initialAllEvents);
   const [saved, setSaved] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("Wrong date or deadline");
+  const [reportDetails, setReportDetails] = useState("");
+  const [reportContact, setReportContact] = useState("");
+  const [reportSubmitting, setReportSubmitting] = useState(false);
+  const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "error">("idle");
+  const [reportRef, setReportRef] = useState("");
 
   // Prefer live updated event if available in client state, else initialEvent from SSR
   const event = liveEvents.find((e) => e.id === initialEvent.id) || initialEvent;
@@ -168,6 +186,51 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
   const status = getEventStatus(event);
   const isEnded = status === "ended";
   const deadlineLabel = getDeadlineLabel(event);
+  const geoBadge = getEventGeoBadge(event);
+  const regPlatform = getRegisterPlatformLabel(event.register_url);
+  const regMethod = getRegistrationMethodLabel(event);
+  const lastVerifiedText = formatLastVerifiedIST(event.updated_at);
+
+  const handleReportSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (reportSubmitting) return;
+    setReportSubmitting(true);
+    setReportStatus("idle");
+    try {
+      const origin =
+        typeof window !== "undefined" ? window.location.origin : "https://spot-the-event.vercel.app";
+      const res = await fetch("/api/suggest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: `[Correction Report] ${event.title}`,
+          is_free: event.is_free,
+          price: event.is_free ? "" : event.fee_text,
+          url: `${origin}/events/${event.slug}`,
+          date_text: reportReason,
+          organizer: event.organizer,
+          college: reportDetails.trim() || `Issue reported on ${event.slug}`,
+          contact: reportContact.trim(),
+          report_type: "correction",
+          issue_reason: reportReason,
+          description: reportDetails.trim(),
+          website_hp: "",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setReportStatus("error");
+      } else {
+        setReportRef(data?.referenceId || "");
+        setReportStatus("sent");
+        setReportDetails("");
+      }
+    } catch {
+      setReportStatus("error");
+    } finally {
+      setReportSubmitting(false);
+    }
+  };
 
   const handleSave = () => {
     const isNowSaved = toggleSaveEventId(event.id);
@@ -241,10 +304,13 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <TypeBadge type={event.type} />
+            <span className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-navy-900 bg-offwhite border border-rule rounded-full">
+              {geoBadge}
+            </span>
             <StatusBadge status={status} label={deadlineLabel} />
             {event.verified && (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                Verified Organizer
+                Reviewed Listing
               </span>
             )}
           </div>
@@ -303,7 +369,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
                   : "bg-emerald text-white hover:bg-emerald-800 active:scale-[0.98]"
               }`}
             >
-              {isEnded ? "Registrations Closed" : "Register on Official Site \u2192"}
+              {isEnded ? "Registrations Closed" : `Register on ${regPlatform} \u2197`}
             </a>
 
             <button
@@ -363,15 +429,18 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 font-sans">
           <div className="pb-3.5 border-b border-rule/50 sm:border-b-0 sm:pb-0">
-            <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">When</dt>
+            <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Event Schedule</dt>
             <dd className="mt-1 text-[15px] sm:text-base font-medium text-navy-900">
-              {formatDate(event.start_at)} ({formatTime(event.start_at)})
+              {formatEventDateRange(event.start_at, event.end_at)}
             </dd>
           </div>
 
           <div className="pb-3.5 border-b border-rule/50 sm:border-b-0 sm:pb-0">
-            <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Where</dt>
+            <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Format &amp; Location</dt>
             <dd className="mt-1 text-[15px] sm:text-base font-medium text-navy-900 leading-snug">
+              <span className="inline-block text-xs font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full mr-2">
+                {geoBadge}
+              </span>
               {event.venue_name}
               {event.venue_map_url && (
                 <a
@@ -389,6 +458,13 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
           <div className="pb-3.5 border-b border-rule/50 sm:border-b-0 sm:pb-0">
             <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Fee</dt>
             <dd className="mt-1 text-[15px] sm:text-base font-medium text-navy-900">{event.fee_text}</dd>
+          </div>
+
+          <div className="pb-3.5 border-b border-rule/50 sm:border-b-0 sm:pb-0">
+            <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Registration Method</dt>
+            <dd className="mt-1 text-[15px] sm:text-base font-medium text-navy-900">
+              {regMethod} · Hosted on <strong className="font-semibold">{regPlatform}</strong>
+            </dd>
           </div>
 
           <div className="pb-3.5 border-b border-rule/50 sm:border-b-0 sm:pb-0">
@@ -416,7 +492,7 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
           <div>
             <dt className="text-[13px] font-extrabold tracking-wider uppercase text-navy-900">Registration Deadline</dt>
             <dd className="mt-1 text-[15px] sm:text-base font-bold text-rust">
-              {formatDate(event.deadline_at)} ({deadlineLabel})
+              Closes {formatDeadlineIST(event.deadline_at)}
             </dd>
           </div>
         </dl>
@@ -432,10 +508,45 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
         </div>
       </div>
 
-      {/* Utility Actions: Calendar, Share, WhatsApp */}
+      {/* Verification Record & Freshness */}
+      <div className="mb-8 bg-paper border border-rule rounded-2xl p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-rule">
+          <h2 className="font-display text-lg font-bold text-navy-900">
+            Listing Verification Record
+          </h2>
+          <span className="text-xs font-medium text-slate">
+            Last updated: <strong className="text-navy-900">{lastVerifiedText}</strong>
+          </span>
+        </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div className="bg-offwhite border border-rule rounded-xl p-3">
+            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Organizer Source</dt>
+            <dd className="text-navy-900 font-semibold mt-0.5 truncate">{event.organizer}</dd>
+          </div>
+          <div className="bg-offwhite border border-rule rounded-xl p-3">
+            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Registration Domain</dt>
+            <dd className="text-emerald-800 font-semibold mt-0.5">Checked · {regPlatform}</dd>
+          </div>
+          <div className="bg-offwhite border border-rule rounded-xl p-3">
+            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Format &amp; Mode</dt>
+            <dd className="text-navy-900 font-semibold mt-0.5">{geoBadge}</dd>
+          </div>
+          <div className="bg-offwhite border border-rule rounded-xl p-3">
+            <dt className="text-slate text-[11px] font-semibold uppercase tracking-wide">Editorial Review</dt>
+            <dd className="text-emerald-800 font-semibold mt-0.5">
+              {event.verified ? "Reviewed by Spot the Event" : "Community submitted"}
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-3 text-xs text-slate leading-relaxed">
+          Details are reviewed from the official registration page prior to publishing. Organizers may update schedules, fees, or capacity at any time — confirm final rules on <strong>{regPlatform}</strong> before registering.
+        </p>
+      </div>
+
+      {/* Utility Actions: Calendar, Share, WhatsApp, Report Correction */}
       <div className="mb-12 p-5 sm:p-6 bg-paper border border-rule rounded-2xl">
         <h2 className="font-display text-lg font-bold text-navy-900 mb-3">
-          Share &amp; Reminder
+          Share, Reminder &amp; Corrections
         </h2>
         <div className="flex flex-wrap gap-2.5">
           <a
@@ -461,7 +572,99 @@ export function EventDetailClient({ event: initialEvent, allEvents: initialAllEv
           >
             {shareCopied ? "Link Copied!" : "Copy Link"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setReportOpen((prev) => !prev);
+              setReportStatus("idle");
+            }}
+            className="h-10 px-4 bg-offwhite border border-rust/30 hover:border-rust text-rust rounded-full text-xs font-sans font-semibold transition-colors inline-flex items-center gap-1.5"
+          >
+            Report incorrect info
+          </button>
         </div>
+
+        {reportOpen && (
+          <div className="mt-4 pt-4 border-t border-rule">
+            {reportStatus === "sent" ? (
+              <div className="p-3.5 rounded-xl bg-emerald-100/70 border border-emerald-800/20 text-xs sm:text-sm text-emerald-900 font-medium">
+                Thanks for flagging this! Your report {reportRef ? `(${reportRef}) ` : ""}was emailed straight to the curator for review.
+              </div>
+            ) : (
+              <form onSubmit={handleReportSubmit} className="space-y-3 max-w-xl">
+                {reportStatus === "error" && (
+                  <p className="text-xs font-medium text-rust">
+                    Could not submit report right now. Please try again or email mylaramshashank@gmail.com.
+                  </p>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label htmlFor="report_reason" className="block text-xs font-bold text-navy-900 mb-1">
+                      What needs fixing?
+                    </label>
+                    <select
+                      id="report_reason"
+                      value={reportReason}
+                      onChange={(e) => setReportReason(e.target.value)}
+                      className="w-full h-10 px-3 bg-offwhite border border-rule rounded-xl text-xs sm:text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-emerald"
+                    >
+                      <option>Wrong date or deadline</option>
+                      <option>Wrong venue or location</option>
+                      <option>Registration is closed</option>
+                      <option>Incorrect fee or prize</option>
+                      <option>Event cancelled</option>
+                      <option>Suspicious registration link</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="report_contact" className="block text-xs font-bold text-navy-900 mb-1">
+                      Your email (optional)
+                    </label>
+                    <input
+                      id="report_contact"
+                      type="text"
+                      maxLength={120}
+                      placeholder="Optional, for follow-up"
+                      value={reportContact}
+                      onChange={(e) => setReportContact(e.target.value)}
+                      className="w-full h-10 px-3 bg-offwhite border border-rule rounded-xl text-xs sm:text-sm text-navy-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="report_details" className="block text-xs font-bold text-navy-900 mb-1">
+                    Brief correction note
+                  </label>
+                  <textarea
+                    id="report_details"
+                    rows={2}
+                    maxLength={400}
+                    placeholder="Share the correct detail or updated link..."
+                    value={reportDetails}
+                    onChange={(e) => setReportDetails(e.target.value)}
+                    className="w-full px-3 py-2 bg-offwhite border border-rule rounded-xl text-xs sm:text-sm text-navy-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald"
+                  />
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="submit"
+                    disabled={reportSubmitting}
+                    className="h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs font-semibold hover:bg-navy-800 disabled:opacity-60 transition-colors"
+                  >
+                    {reportSubmitting ? "Sending..." : "Send correction"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setReportOpen(false)}
+                    className="h-9 px-3 text-xs font-semibold text-slate hover:text-navy-900"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        )}
       </div>
 
       {/* More Like This */}

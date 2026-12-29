@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Spot the Event",
   },
   description:
-    "Discover verified hackathons, developer meetups, AI workshops, and coding competitions in Hyderabad with cash prizes up to ₹2.5 Lakhs. Curated by @buildwithshashankk with direct registration links.",
+    "Discover reviewed hackathons, developer meetups, AI workshops, and coding competitions in Hyderabad and online (India & global) with cash prizes up to ₹5 Lakhs. Direct links to official registration pages.",
   keywords: [
     "hackathons in hyderabad",
     "hyderabad tech events",

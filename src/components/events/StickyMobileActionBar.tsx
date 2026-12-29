@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { EventItem } from "@/types";
 import { isEventSaved, toggleSaveEventId, trackClick } from "@/lib/storage";
-import { getEventStatus, sanitizeExternalUrl } from "@/lib/utils";
+import { getEventStatus, getRegisterPlatformLabel, sanitizeExternalUrl } from "@/lib/utils";
 
 interface StickyMobileActionBarProps {
   event: EventItem;
@@ -91,7 +91,7 @@ export function StickyMobileActionBar({ event }: StickyMobileActionBarProps) {
               : "bg-emerald text-white hover:bg-emerald-800 active:scale-[0.98]"
           }`}
         >
-          {isEnded ? "Registrations Closed" : "Register Now"}
+          {isEnded ? "Registrations Closed" : `Register on ${getRegisterPlatformLabel(event.register_url)} \u2197`}
         </a>
       </div>
     </div>

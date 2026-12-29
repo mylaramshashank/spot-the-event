@@ -3,7 +3,14 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { EventItem } from "@/types";
-import { getEventStatus, getDeadlineLabel, sanitizeExternalUrl } from "@/lib/utils";
+import {
+  getDeadlineLabel,
+  getEventGeoBadge,
+  getEventStatus,
+  getRegisterPlatformLabel,
+  getRegistrationMethodLabel,
+  sanitizeExternalUrl,
+} from "@/lib/utils";
 import { StatusBadge, TypeBadge } from "../common/StatusBadge";
 import { isEventSaved, toggleSaveEventId, trackClick } from "@/lib/storage";
 
@@ -21,6 +28,9 @@ export function EventCardRow({
   const [saved, setSaved] = useState(false);
   const status = getEventStatus(event);
   const deadlineLabel = getDeadlineLabel(event);
+  const geoBadge = getEventGeoBadge(event);
+  const regMethod = getRegistrationMethodLabel(event);
+  const regPlatform = getRegisterPlatformLabel(event.register_url);
   const HeadingTag = headingAs;
 
   useEffect(() => {
@@ -63,7 +73,15 @@ export function EventCardRow({
           <div className="space-y-1.5 flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <TypeBadge type={event.type} />
+              <span className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-navy-900 bg-offwhite border border-rule rounded-full whitespace-nowrap">
+                {geoBadge}
+              </span>
               <StatusBadge status={status} label={deadlineLabel} />
+              {status !== "ended" && regMethod !== "Direct Link" && (
+                <span className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-semibold text-navy-900/80 bg-surface border border-rule rounded-full whitespace-nowrap">
+                  {regMethod}
+                </span>
+              )}
             </div>
 
             <HeadingTag className="text-base sm:text-xl font-bold text-navy-900 leading-snug group-hover:text-emerald transition-colors break-words">
@@ -94,6 +112,9 @@ export function EventCardRow({
                 <span className="truncate">{event.venue_name.split(",")[0]}</span>
               </span>
               <span className="whitespace-nowrap font-medium text-navy-900/80">{event.fee_text}</span>
+              {event.team_size && (
+                <span className="whitespace-nowrap text-slate font-medium">{event.team_size}</span>
+              )}
               {event.prize && (
                 <span className="text-emerald font-semibold min-w-0 break-words">
                   {event.prize}
@@ -104,7 +125,7 @@ export function EventCardRow({
         </div>
 
         {/* Right side: Actions */}
-        <div className="relative z-10 flex items-center justify-between sm:justify-end gap-2.5 pt-3 sm:pt-0 border-t sm:border-t-0 border-rule/60 shrink-0">
+        <div className="relative z-10 flex flex-wrap items-center justify-between sm:justify-end gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-rule/60 shrink-0">
           {showSaveButton && (
             <button
               type="button"
@@ -131,9 +152,16 @@ export function EventCardRow({
             </button>
           )}
 
+          <Link
+            href={`/events/${event.slug}`}
+            className="inline-flex items-center justify-center h-9 px-3.5 rounded-full border border-rule bg-paper text-navy-900 text-xs sm:text-sm font-semibold hover:border-navy-900/40 transition-colors whitespace-nowrap"
+          >
+            Details
+          </Link>
+
           {status === "ended" ? (
             <span className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-surface text-slate border border-rule text-xs sm:text-sm font-semibold whitespace-nowrap">
-              Registrations Closed
+              Closed
             </span>
           ) : (
             <a
@@ -143,7 +171,7 @@ export function EventCardRow({
               onClick={handleRegisterClick}
               className="inline-flex items-center justify-center h-9 px-4 rounded-full bg-navy-900 text-offwhite text-xs sm:text-sm font-semibold tracking-wide hover:bg-navy-800 active:scale-[0.98] transition-all whitespace-nowrap"
             >
-              Register &rarr;
+              {regPlatform === "Official Site" ? "Official Site" : regPlatform} &#8599;
             </a>
           )}
         </div>

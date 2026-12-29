@@ -16,7 +16,7 @@ export function JoinChannelSection() {
             Get the week&rsquo;s events on WhatsApp. No chatter.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-offwhite/85 leading-relaxed max-w-[54ch]">
-            Curated Hyderabad lineup, verified registration links, and closing-soon alerts. Members&rsquo; phone numbers stay completely&nbsp;private.
+            Curated Hyderabad &amp; online lineup, official registration links, and closing-soon alerts. Members&rsquo; phone numbers stay&nbsp;private.
           </p>
           <ul className="mt-5 space-y-2 text-xs sm:text-sm text-offwhite/90">
             <li className="flex items-center gap-2.5">
@@ -45,7 +45,7 @@ export function JoinChannelSection() {
             Join WhatsApp Channel &rarr;
           </a>
           <span className="text-xs text-offwhite/80">
-            Free · One-way broadcast · 100% private
+            Free to join · One-way broadcast · Numbers stay private
           </span>
         </div>
       </div>

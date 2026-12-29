@@ -39,6 +39,34 @@ export default function AboutPage() {
         </div>
       </div>
 
+      {/* Review Methodology */}
+      <div className="bg-paper border border-rule p-6 sm:p-8 rounded-2xl mb-12">
+        <h2 className="font-display text-2xl font-bold text-navy-900 mb-3">
+          How We Review Listings
+        </h2>
+        <p className="text-sm sm:text-base text-slate leading-relaxed mb-4 max-w-[65ch]">
+          Every listing is manually checked against its official registration page before publishing. A &ldquo;Reviewed Listing&rdquo; badge does not imply direct sponsorship or a venue-owner confirmation — here is what we actually check:
+        </p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-navy-900/90">
+          <li className="bg-offwhite border border-rule rounded-xl p-3.5">
+            <strong className="block text-navy-900 mb-0.5">Official registration URL</strong>
+            <span className="text-xs sm:text-sm text-slate">Direct link to Unstop, Luma, Zoho, Meetup, or the organizer&rsquo;s own site — destination domain is shown on buttons.</span>
+          </li>
+          <li className="bg-offwhite border border-rule rounded-xl p-3.5">
+            <strong className="block text-navy-900 mb-0.5">Schedule, deadline &amp; mode</strong>
+            <span className="text-xs sm:text-sm text-slate">Event dates, IST registration cutoff times, and clear offline/hybrid/online geographic labels.</span>
+          </li>
+          <li className="bg-offwhite border border-rule rounded-xl p-3.5">
+            <strong className="block text-navy-900 mb-0.5">Fees &amp; eligibility</strong>
+            <span className="text-xs sm:text-sm text-slate">Free vs paid pricing, approval rules, student/team requirements, and prize pool notes as listed officially.</span>
+          </li>
+          <li className="bg-offwhite border border-rule rounded-xl p-3.5">
+            <strong className="block text-navy-900 mb-0.5">Freshness &amp; corrections</strong>
+            <span className="text-xs sm:text-sm text-slate">Each event displays its last-updated timestamp and a Report Incorrect Info button for fast updates.</span>
+          </li>
+        </ul>
+      </div>
+
       {/* About Venlix */}
       <div className="bg-navy-900 text-offwhite p-6 sm:p-8 rounded-2xl mb-12 border border-navy-700">
         <div className="mb-4">

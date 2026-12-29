@@ -112,6 +112,15 @@ export async function POST(req: NextRequest) {
   const date_text = cleanSingleLine(payload.date_text, 100);
   const college = cleanSingleLine(payload.college, 120);
   const contact = cleanSingleLine(payload.contact, 120);
+  const report_type = payload.report_type === "correction" ? "correction" : "suggestion";
+  const category = cleanSingleLine(payload.category, 40);
+  const mode = cleanSingleLine(payload.mode, 30);
+  const venue = cleanSingleLine(payload.venue, 160);
+  const deadline_text = cleanSingleLine(payload.deadline_text, 100);
+  const eligibility = cleanSingleLine(payload.eligibility, 160);
+  const team_size = cleanSingleLine(payload.team_size, 60);
+  const organizer_profile = cleanSingleLine(payload.organizer_profile, 240);
+  const description = cleanSingleLine(payload.description, 500);
 
   if (name.length < 2 || organizer.length < 2) {
     return jsonNoStore(
@@ -135,10 +144,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const referenceId = `STE-${Date.now().toString(36).slice(-4).toUpperCase()}${Math.random().toString(36).slice(2, 4).toUpperCase()}`;
+
   const client = getSupabaseAdminClient() || getSupabasePublicClient();
   let savedToDb = false;
   if (client) {
     try {
+      const summaryParts = [
+        college,
+        category ? `Category: ${category}` : "",
+        mode ? `Mode: ${mode}` : "",
+        venue ? `Venue: ${venue}` : "",
+        deadline_text ? `Deadline: ${deadline_text}` : "",
+      ].filter(Boolean);
       const { error } = await client.from("suggestions").insert({
         name,
         is_free,
@@ -146,7 +164,7 @@ export async function POST(req: NextRequest) {
         url: validUrl,
         date_text: date_text || "TBD",
         organizer,
-        college: college || null,
+        college: summaryParts.join(" · ").slice(0, 240) || null,
         contact: contact || null,
         status: "pending",
       });
@@ -165,12 +183,23 @@ export async function POST(req: NextRequest) {
     organizer,
     college,
     contact,
+    reference_id: referenceId,
+    report_type,
+    category,
+    mode,
+    venue,
+    deadline_text,
+    eligibility,
+    team_size,
+    organizer_profile,
+    description,
   });
 
   return jsonNoStore({
     success: true,
+    referenceId,
     savedToDb,
     delivered: emailResult.delivered,
-    message: "Suggestion submitted successfully.",
+    message: "Submission received successfully.",
   });
 }

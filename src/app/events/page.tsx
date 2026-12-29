@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { fetchPublishedEventsServer } from "@/lib/supabase/server";
 import { EventsCatalogClient } from "@/components/events/EventsCatalogClient";
 
@@ -12,16 +12,16 @@ export default async function EventsPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${baseUrl}/events#catalog`,
-    name: "All Hyderabad Tech Events, Hackathons & Workshops 2026",
+    name: "All Tech Events, Hackathons & Workshops | Spot the Event",
     description:
-      "Directory of verified hackathons, coding contests, AI workshops, and developer meetups in Hyderabad.",
+      "Directory of curated hackathons, coding contests, AI workshops, and developer meetups in Hyderabad and online across India & globally.",
     numberOfItems: initialEvents.length,
     itemListElement: initialEvents.map((event, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: event.title,
       url: `${baseUrl}/events/${event.slug}`,
-      description: event.featured_note || event.description,
+      description: event.description.replace(/\*\*/g, "").replace(/⚠️\s*/g, "").slice(0, 220),
     })),
   };
 
@@ -33,15 +33,7 @@ export default async function EventsPage() {
           __html: JSON.stringify(eventsStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Suspense
-        fallback={
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-            <p className="text-xs font-sans text-slate">Loading events board...</p>
-          </div>
-        }
-      >
-        <EventsCatalogClient initialEvents={initialEvents} />
-      </Suspense>
+      <EventsCatalogClient initialEvents={initialEvents} />
     </>
   );
 }

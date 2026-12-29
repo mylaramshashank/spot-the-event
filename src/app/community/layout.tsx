@@ -47,10 +47,10 @@ const communityFaqJsonLd = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is the Hyderabad tech WhatsApp Channel completely free?",
+      "name": "Is the WhatsApp Channel free to join?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, 100% free. No paid tiers, no subscription fees."
+        "text": "Yes — joining the WhatsApp Channel is free with no subscriptions. Individual events listed inside may be free or paid depending on the organizer."
       }
     },
     {

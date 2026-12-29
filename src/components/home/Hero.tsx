@@ -16,7 +16,7 @@ function InstagramProfileCard() {
       href="https://www.instagram.com/buildwithshashankk/"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Visit Shashank on Instagram (@buildwithshashankk)"
+      aria-label="Follow on Instagram (@buildwithshashankk)"
       onClick={() => trackClick("instagram", undefined, "hero_instagram_card")}
       className="block w-[280px] sm:w-[320px] md:w-[340px] rounded-3xl bg-white border border-rule shadow-md hover:shadow-lg hover:border-navy-900/25 transition-all duration-200 overflow-hidden"
     >
@@ -55,7 +55,7 @@ export function Hero({ openCount }: HeroProps) {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-slate font-medium max-w-[52ch] leading-relaxed">
-              Curated Hyderabad hackathons, AI workshops, and tech meetups featured on @buildwithshashankk. Register in 30 seconds with zero&nbsp;noise.
+              Curated Hyderabad &amp; online hackathons, AI workshops, and tech meetups featured on @buildwithshashankk. Direct access to official registration links with zero&nbsp;auto-DM spam.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -89,13 +89,13 @@ export function Hero({ openCount }: HeroProps) {
                 <svg className="w-3.5 h-3.5 text-emerald shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
-                Verified venues
+                Reviewed listings
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <svg className="w-3.5 h-3.5 text-emerald shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
-                100% free access
+                Free browsing · Free &amp; paid events
               </span>
             </div>
           </div>

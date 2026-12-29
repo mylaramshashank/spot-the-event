@@ -12,13 +12,13 @@ export function HowItWorksSection() {
       num: "2.",
       title: "Open link in bio",
       description:
-        "Spot the Event loads fast inside Instagram's browser with direct access to verified events.",
+        "Browse reviewed event details, deadlines, eligibility, and fees before heading to the registration page.",
     },
     {
       num: "3.",
-      title: "Register in one tap",
+      title: "Open official registration",
       description:
-        "No auto-DM spam, no account walls. Tap straight through to the official organizer form.",
+        "No auto-DM spam or unnecessary middle steps. Go straight to the organizer's official form (some events require sign-in or host approval).",
     },
   ];
 
@@ -26,7 +26,7 @@ export function HowItWorksSection() {
     <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-rule">
       <div className="mb-8">
         <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
-          From screen to venue in 30 seconds
+          How it works
         </h2>
       </div>
 

@@ -7,19 +7,24 @@ import { trackClick } from "@/lib/storage";
 import { useLiveEvents } from "@/lib/useLiveEvents";
 import { EventCardRow } from "@/components/events/EventCardRow";
 import { TypographicPoster } from "@/components/common/TypographicPoster";
-import { formatShortDate, getEventStatus, sanitizeExternalUrl } from "@/lib/utils";
+import {
+  formatDeadlineIST,
+  formatEventDateRange,
+  getEventGeoBadge,
+  getEventStatus,
+  getRegisterPlatformLabel,
+  sanitizeExternalUrl,
+} from "@/lib/utils";
 
 function CountdownDisplay({ targetDate }: { targetDate: string }) {
-  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number }>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-  });
+  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number } | null>(
+    null
+  );
 
   useEffect(() => {
     const calculate = () => {
-      const diff = new Date(targetDate).getTime() - new Date().getTime();
-      if (diff <= 0) {
+      const diff = new Date(targetDate).getTime() - Date.now();
+      if (Number.isNaN(diff) || diff <= 0) {
         setTimeLeft({ days: 0, hours: 0, minutes: 0 });
         return;
       }
@@ -34,13 +39,26 @@ function CountdownDisplay({ targetDate }: { targetDate: string }) {
     return () => clearInterval(interval);
   }, [targetDate]);
 
+  if (!timeLeft) {
+    return (
+      <span className="font-mono text-xs sm:text-sm font-semibold text-rust bg-rust/10 px-2.5 py-1 rounded border border-rust/20 tabular-nums whitespace-nowrap">
+        {formatDeadlineIST(targetDate)}
+      </span>
+    );
+  }
+
   return (
-    <div className="flex items-center gap-1.5 font-mono text-sm sm:text-base font-semibold text-rust tabular-nums">
-      <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.days}d</span>
-      <span>:</span>
-      <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.hours}h</span>
-      <span>:</span>
-      <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.minutes}m</span>
+    <div className="flex flex-col sm:items-end gap-1">
+      <div className="flex items-center gap-1.5 font-mono text-sm sm:text-base font-semibold text-rust tabular-nums">
+        <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.days}d</span>
+        <span>:</span>
+        <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.hours}h</span>
+        <span>:</span>
+        <span className="bg-rust/10 px-2 py-1 rounded border border-rust/20">{timeLeft.minutes}m</span>
+      </div>
+      <span className="text-[11px] font-medium text-slate">
+        {formatDeadlineIST(targetDate)}
+      </span>
     </div>
   );
 }
@@ -50,12 +68,16 @@ interface HackathonsClientProps {
 }
 
 export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
-  const { events: liveEvents } = useLiveEvents();
-  const events = liveEvents.length > 0 ? liveEvents : initialEvents;
+  const { events } = useLiveEvents(initialEvents);
 
   const hackathons = events
     .filter((e) => e.type === "hackathon" && e.status === "published")
-    .sort((a, b) => Number(getEventStatus(a) === "ended") - Number(getEventStatus(b) === "ended"));
+    .sort((a, b) => {
+      const aEnded = Number(getEventStatus(a) === "ended");
+      const bEnded = Number(getEventStatus(b) === "ended");
+      if (aEnded !== bEnded) return aEnded - bEnded;
+      return new Date(a.deadline_at).getTime() - new Date(b.deadline_at).getTime();
+    });
 
   const nextHackathon = hackathons[0];
   const isNextEnded = nextHackathon ? getEventStatus(nextHackathon) === "ended" : false;
@@ -65,10 +87,10 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tight">
-          Hyderabad Hackathons &amp; Coding Competitions
+          Hackathons &amp; Coding Competitions
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate max-w-[65ch] leading-relaxed">
-          Overnight sprints, cash prize pools up to ₹5 Lakhs, and verified student and developer hackathons across T-Hub, HITEC City, IIIT-H, and college campuses.
+          Curated student and developer hackathons in Hyderabad plus major Pan-India and global online sprints — with prize pools up to ₹5 Lakhs and direct official registration links.
         </p>
       </div>
 
@@ -116,16 +138,16 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
               {/* Flat metadata strip (no nested boxes) */}
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3.5 mb-5 border-y border-rule/70 text-xs sm:text-sm min-w-0">
                 <div className="min-w-0">
-                  <dt className="text-slate text-xs font-semibold">Venue</dt>
-                  <dd className="text-navy-900 font-bold mt-0.5 truncate">{nextHackathon.venue_name.split(",")[0]}</dd>
+                  <dt className="text-slate text-xs font-semibold">Format / Venue</dt>
+                  <dd className="text-navy-900 font-bold mt-0.5 truncate">{getEventGeoBadge(nextHackathon)}</dd>
                 </div>
                 <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Prize Pool</dt>
                   <dd className="text-emerald font-bold mt-0.5 truncate">{nextHackathon.prize || "Prizes & Grants"}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate text-xs font-semibold">Dates</dt>
-                  <dd className="text-navy-900 font-bold mt-0.5">{formatShortDate(nextHackathon.start_at)}</dd>
+                  <dt className="text-slate text-xs font-semibold">Event Timeline</dt>
+                  <dd className="text-navy-900 font-bold mt-0.5 leading-snug">{formatEventDateRange(nextHackathon.start_at, nextHackathon.end_at)}</dd>
                 </div>
                 <div className="min-w-0">
                   <dt className="text-slate text-xs font-semibold">Team Size</dt>
@@ -147,7 +169,7 @@ export function HackathonsClient({ initialEvents }: HackathonsClientProps) {
                   onClick={() => trackClick("register", nextHackathon.id, "hackathons_featured_card")}
                   className="h-10 px-5 rounded-full bg-emerald text-white font-semibold text-xs tracking-wide hover:bg-emerald-800 active:scale-[0.98] transition-all inline-flex items-center justify-center shadow-xs"
                 >
-                  Register on Official Site &rarr;
+                  Register on {getRegisterPlatformLabel(nextHackathon.register_url)} &#8599;
                 </a>
               )}
               <Link

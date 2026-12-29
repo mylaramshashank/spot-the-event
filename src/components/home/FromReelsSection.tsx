@@ -69,9 +69,15 @@ export function FromReelsSection({ events }: FromReelsSectionProps) {
                   <span className="text-slate text-xs font-medium truncate">{evt.venue_name.split(",")[0]}</span>
                 </div>
 
-                <p className="text-xs sm:text-sm font-sans text-slate line-clamp-2 leading-relaxed">
-                  &ldquo;{evt.featured_note}&rdquo;
-                </p>
+                {evt.featured_note?.trim() ? (
+                  <p className="text-xs sm:text-sm font-sans text-slate line-clamp-2 leading-relaxed">
+                    &ldquo;{evt.featured_note.trim()}&rdquo;
+                  </p>
+                ) : (
+                  <p className="text-xs sm:text-sm font-sans font-semibold text-navy-900 line-clamp-2 leading-snug">
+                    {evt.title}
+                  </p>
+                )}
               </div>
             </div>
 

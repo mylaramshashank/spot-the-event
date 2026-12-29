@@ -10,6 +10,16 @@ interface SuggestionEmailPayload {
   organizer: string;
   college?: string;
   contact?: string;
+  reference_id?: string;
+  report_type?: string;
+  category?: string;
+  mode?: string;
+  venue?: string;
+  deadline_text?: string;
+  eligibility?: string;
+  team_size?: string;
+  organizer_profile?: string;
+  description?: string;
 }
 
 function stripHeaderControls(str: string): string {
@@ -54,7 +64,34 @@ export async function sendSuggestionNotification(data: SuggestionEmailPayload): 
 
   const cleanName = stripHeaderControls(data.name).slice(0, 120);
   const priceLabel = data.is_free ? "FREE" : `PAID (${data.price || "Price specified"})`;
-  const subject = `[Spot the Event] New Event Suggestion: ${cleanName} (${stripHeaderControls(priceLabel).slice(0, 60)})`;
+  const isCorrection = data.report_type === "correction";
+  const badgeLabel = isCorrection ? "Correction Report" : "New Suggestion Received";
+  const refPrefix = data.reference_id ? `[${stripHeaderControls(data.reference_id)}] ` : "";
+  const subject = isCorrection
+    ? `[Spot the Event] ${refPrefix}Correction Report: ${cleanName}`
+    : `[Spot the Event] ${refPrefix}New Event Suggestion: ${cleanName} (${stripHeaderControls(priceLabel).slice(0, 60)})`;
+
+  const extraRows = [
+    data.reference_id ? { label: "Reference ID", value: data.reference_id } : null,
+    data.category ? { label: "Category", value: data.category } : null,
+    data.mode ? { label: "Mode", value: data.mode } : null,
+    data.venue ? { label: "Venue / City", value: data.venue } : null,
+    data.deadline_text ? { label: "Registration Deadline", value: data.deadline_text } : null,
+    data.eligibility ? { label: "Eligibility", value: data.eligibility } : null,
+    data.team_size ? { label: "Team Size", value: data.team_size } : null,
+    data.organizer_profile ? { label: "Organizer Profile", value: data.organizer_profile } : null,
+    data.description ? { label: isCorrection ? "Correction Details" : "Description", value: data.description } : null,
+  ].filter(Boolean) as { label: string; value: string }[];
+  const extraRowsHtml = extraRows
+    .map(
+      (r) => `
+            <div class="row">
+              <div class="label">${escapeHtml(r.label)}</div>
+              <div class="value">${escapeHtml(r.value)}</div>
+            </div>`
+    )
+    .join("");
+  const extraRowsText = extraRows.map((r) => `${r.label}: ${r.value}`).join("\n");
 
   const safeHref = getSafeHttpHref(data.url);
   const urlBlockHtml = safeHref
@@ -85,7 +122,7 @@ export async function sendSuggestionNotification(data: SuggestionEmailPayload): 
       <body>
         <div class="card">
           <div class="header">
-            <div class="badge">New Suggestion Received</div>
+            <div class="badge">${escapeHtml(badgeLabel)}</div>
             <h1 class="title">${escapeHtml(cleanName)}</h1>
           </div>
           <div class="body">
@@ -129,6 +166,7 @@ export async function sendSuggestionNotification(data: SuggestionEmailPayload): 
             </div>`
                 : ""
             }
+            ${extraRowsHtml}
           </div>
           <div class="footer">
             Submitted via <strong>Spot the Event</strong> by Venlix.
@@ -144,7 +182,7 @@ export async function sendSuggestionNotification(data: SuggestionEmailPayload): 
   `;
 
   const textBody = `
-New Event Suggestion for Spot the Event:
+${isCorrection ? "Correction Report" : "New Event Suggestion"} for Spot the Event:
 
 Event Name: ${cleanName}
 Pricing: ${priceLabel}
@@ -153,7 +191,7 @@ Date: ${data.date_text || "Not specified"}
 Organizer: ${data.organizer}
 College: ${data.college || "N/A"}
 Contact: ${data.contact || "N/A"}
-
+${extraRowsText ? `\n${extraRowsText}\n` : ""}
 Review in Admin Console: https://spot-the-event.vercel.app/admin
   `.trim();
 

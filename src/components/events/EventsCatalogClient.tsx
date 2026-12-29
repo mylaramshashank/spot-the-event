@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { Suspense, useEffect, useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { EventItem, FilterOptions, EventType } from "@/types";
 import { trackClick } from "@/lib/storage";
@@ -9,26 +9,48 @@ import { EventCardRow } from "@/components/events/EventCardRow";
 import { EventFilterBottomSheet } from "@/components/events/EventFilterBottomSheet";
 import { groupEventsByWeek, getEventStatus } from "@/lib/utils";
 
+const VALID_TYPES = new Set<string>(["all", "hackathon", "meetup", "workshop", "conference"]);
+
+function SearchParamsSync({
+  onSync,
+}: {
+  onSync: (type: "all" | EventType, q: string) => void;
+}) {
+  const searchParams = useSearchParams();
+  const typeParam = searchParams?.get("type") || "all";
+  const qParam = searchParams?.get("q") || "";
+
+  useEffect(() => {
+    const validType = VALID_TYPES.has(typeParam) ? (typeParam as "all" | EventType) : "all";
+    onSync(validType, qParam);
+  }, [typeParam, qParam, onSync]);
+
+  return null;
+}
+
 interface EventsCatalogClientProps {
   initialEvents: EventItem[];
 }
 
 export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps) {
-  const searchParams = useSearchParams();
-  const initialType = (searchParams?.get("type") as EventType) || "all";
-
   const { events: allEvents } = useLiveEvents(initialEvents);
 
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
   const [filters, setFilters] = useState<FilterOptions>({
-    type: initialType,
+    type: "all",
     when: "all",
     cost: "all",
     mode: "all",
     onlyOpen: false,
-    searchQuery: searchParams?.get("q") || "",
+    searchQuery: "",
     sortBy: "soonest",
   });
+
+  const handleParamsSync = React.useCallback((type: "all" | EventType, q: string) => {
+    setFilters((prev) =>
+      prev.type === type && prev.searchQuery === q ? prev : { ...prev, type, searchQuery: q }
+    );
+  }, []);
 
   // Filter and sort events
   const filteredEvents = useMemo(() => {
@@ -125,13 +147,16 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <Suspense fallback={null}>
+        <SearchParamsSync onSync={handleParamsSync} />
+      </Suspense>
       {/* Page Header */}
       <div className="mb-6">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navy-900 tracking-tight">
-          All Hyderabad Tech Events &amp; Hackathons
+          All Tech Events &amp; Hackathons
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-slate max-w-[65ch] leading-relaxed">
-          Verified hackathons, AI workshops, coding competitions, and developer meetups across HITEC City, Gachibowli, T-Hub, and local campuses.
+          Curated hackathons, AI workshops, and developer meetups across Hyderabad — plus notable Pan-India and global online opportunities, each labeled by location and mode.
         </p>
       </div>
 

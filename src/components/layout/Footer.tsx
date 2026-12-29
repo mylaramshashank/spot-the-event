@@ -122,8 +122,8 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/admin" className="hover:text-offwhite text-offwhite/70 transition-colors">
-                    Organizer Admin
+                  <Link href="/privacy" className="hover:text-offwhite transition-colors">
+                    Privacy Notice
                   </Link>
                 </li>
               </ul>

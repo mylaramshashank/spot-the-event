@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchPublishedEventsServer } from "@/lib/supabase/server";
 import { EventDetailClient } from "@/components/events/EventDetailClient";
-import { formatDate, sanitizeExternalUrl } from "@/lib/utils";
+import { formatDate, getEventGeoBadge, sanitizeExternalUrl } from "@/lib/utils";
 
 export const revalidate = 60;
 
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
     };
   }
 
-  const title = `${event.title} · Hyderabad Tech Event`;
+  const geoLabel = getEventGeoBadge(event);
+  const title = `${event.title} · ${geoLabel}`;
   const cleanDesc = (event.featured_note || event.description || "")
     .replace(/⚠️\s*/g, "")
     .replace(/\*\*/g, "")
@@ -29,7 +30,11 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
     .trim()
     .slice(0, 155);
 
-  const description = `${event.title} in Hyderabad (${formatDate(event.start_at)}). Venue: ${event.venue_name.split(",")[0]}. ${cleanDesc}`;
+  const locationContext =
+    event.mode === "online"
+      ? `${geoLabel}`
+      : `${event.venue_name.split(",")[0]} (${geoLabel})`;
+  const description = `${event.title} — ${locationContext} (${formatDate(event.start_at)}). ${cleanDesc}`;
   const canonicalUrl = `https://spot-the-event.vercel.app/events/${event.slug}`;
   const posterUrl = event.poster_url ? sanitizeExternalUrl(event.poster_url) : "/og-image.png";
   const absolutePosterUrl = posterUrl.startsWith("http")
@@ -87,10 +92,26 @@ export default async function EventPage({ params }: EventPageProps) {
   }
 
   const isEnded = new Date(event.deadline_at || event.end_at).getTime() < Date.now();
+  const safeRegUrl = sanitizeExternalUrl(event.register_url);
   const posterUrl = event.poster_url ? sanitizeExternalUrl(event.poster_url) : "/og-image.png";
   const absolutePosterUrl = posterUrl.startsWith("http")
     ? posterUrl
     : `https://spot-the-event.vercel.app${posterUrl}`;
+
+  const placeLocation = {
+    "@type": "Place",
+    name: event.venue_name,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: event.city || "Hyderabad",
+      addressRegion: (event.city || "").toLowerCase().includes("hyderabad") ? "Telangana" : "India",
+      addressCountry: "IN",
+    },
+  };
+  const virtualLocation = {
+    "@type": "VirtualLocation",
+    url: safeRegUrl,
+  };
 
   // Schema.org Event JSON-LD for Google Rich Results
   const jsonLd = {
@@ -105,26 +126,20 @@ export default async function EventPage({ params }: EventPageProps) {
         : event.mode === "hybrid"
         ? "https://schema.org/MixedEventAttendanceMode"
         : "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: isEnded
-      ? "https://schema.org/EventCancelled"
-      : "https://schema.org/EventScheduled",
-    location: {
-      "@type": "Place",
-      name: event.venue_name,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: event.city || "Hyderabad",
-        addressRegion: event.city === "Hyderabad" ? "Telangana" : "India",
-        addressCountry: "IN",
-      },
-    },
+    eventStatus: "https://schema.org/EventScheduled",
+    location:
+      event.mode === "online"
+        ? virtualLocation
+        : event.mode === "hybrid"
+        ? [placeLocation, virtualLocation]
+        : placeLocation,
     image: [absolutePosterUrl],
-    description: event.description,
+    description: event.description.replace(/\*\*/g, "").replace(/⚠️\s*/g, ""),
     offers: {
       "@type": "Offer",
       price: event.is_free ? "0" : (event.fee_text.match(/\d[\d,]*/)?.[0]?.replace(/,/g, "") || "0"),
       priceCurrency: "INR",
-      url: sanitizeExternalUrl(event.register_url),
+      url: safeRegUrl,
       availability: isEnded
         ? "https://schema.org/SoldOut"
         : "https://schema.org/InStock",
@@ -133,7 +148,7 @@ export default async function EventPage({ params }: EventPageProps) {
     organizer: {
       "@type": "Organization",
       name: event.organizer,
-      url: "https://spot-the-event.vercel.app",
+      url: safeRegUrl !== "#" ? safeRegUrl : "https://spot-the-event.vercel.app",
     },
   };
 
