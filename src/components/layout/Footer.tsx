@@ -136,23 +136,15 @@ export function Footer() {
               <p className="text-xs sm:text-sm text-offwhite/80 leading-relaxed max-w-[34ch]">
                 Hire Telugu, English &amp; Hindi video editors by watching real portfolio reels first — direct WhatsApp&nbsp;contact.
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-4">
-                <a
-                  href="https://venlix.tech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => handleOutbound("venlix", "footer_venlix_link")}
-                  className="inline-flex items-center text-xs sm:text-sm font-semibold text-emerald-400 hover:underline"
-                >
-                  Explore Venlix &rarr;
-                </a>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center text-xs sm:text-sm font-medium text-offwhite/80 hover:text-offwhite underline underline-offset-2"
-                >
-                  About Venlix
-                </Link>
-              </div>
+              <a
+                href="https://venlix.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => handleOutbound("venlix", "footer_venlix_link")}
+                className="mt-3 inline-flex items-center text-xs sm:text-sm font-semibold text-emerald-400 hover:underline"
+              >
+                Explore Venlix &rarr;
+              </a>
             </div>
           </div>
         </div>

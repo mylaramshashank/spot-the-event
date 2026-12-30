@@ -24,25 +24,6 @@ const VENLIX_STEPS = [
   },
 ];
 
-const REVIEW_CRITERIA = [
-  {
-    title: "Official registration URL",
-    body: "Direct links to Unstop, Luma, Zoho, Meetup, or the organizer's official page — with the destination domain shown right on buttons.",
-  },
-  {
-    title: "Schedule, deadline & mode",
-    body: "Verified event dates, IST registration cutoff times, and clear geographic badges (Hyderabad Offline, India Hybrid, Global Online).",
-  },
-  {
-    title: "Fees & eligibility",
-    body: "Transparent free vs paid pricing, host-approval notices, student/team requirements, and prize pools from official announcements.",
-  },
-  {
-    title: "Corrections & updates",
-    body: "Every listing includes a Report Incorrect Info form so schedule shifts, closed links, or venue changes get fixed fast.",
-  },
-];
-
 export default function AboutPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -105,15 +86,6 @@ export default function AboutPage() {
               >
                 <span>Explore venlix.tech</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
-              <a
-                href="https://venlix.tech/auth"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("venlix", undefined, "about_venlix_editor_signup")}
-                className="text-xs sm:text-sm font-semibold text-emerald-400 hover:underline px-2 py-2"
-              >
-                I&rsquo;m an Editor &rarr;
               </a>
             </div>
           </div>
@@ -189,29 +161,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. How We Review Listings */}
-      <section className="bg-paper border border-rule p-6 sm:p-8 rounded-2xl mb-10">
-        <div className="mb-5">
-          <h2 className="font-display text-2xl font-bold text-navy-900 mb-2">
-            How We Review Event Listings
-          </h2>
-          <p className="text-sm sm:text-base text-slate leading-relaxed">
-            Every listing is checked against its official registration page before publishing. A &ldquo;Reviewed Listing&rdquo; badge summarizes those checks rather than implying sponsorship:
-          </p>
-        </div>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-navy-900/90">
-          {REVIEW_CRITERIA.map((item) => (
-            <li key={item.title} className="bg-offwhite border border-rule rounded-xl p-4">
-              <strong className="block text-sm sm:text-base text-navy-900 mb-1">
-                {item.title}
-              </strong>
-              <span className="text-sm text-slate leading-relaxed">{item.body}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 4. Collaborate / Feature / Hire CTA Card (Balanced 2-Column) */}
+      {/* 3. Collaborate / Feature / Hire CTA Card (Balanced 2-Column) */}
       <section className="bg-paper border border-rule rounded-2xl p-6 sm:p-8 mb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-7">
@@ -258,93 +208,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Co-founders & Team (Balanced Symmetry) */}
+      {/* 4. Co-founders & Team */}
       <section className="border-t border-rule pt-8">
         <h2 className="font-display text-2xl font-semibold text-navy-900 mb-4">
           The Team Behind Venlix &amp; Spot the Event
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl flex flex-col justify-between">
-            <div>
-              <h3 className="font-display text-xl font-bold text-navy-900">
-                Mylaram Shashank
-              </h3>
-              <p className="text-xs font-sans text-emerald font-bold mt-0.5 mb-3">
-                Co-founder · Product, Community &amp; Reels
-              </p>
-              <p className="text-sm font-sans text-slate leading-relaxed mb-4">
-                Creator of @buildwithshashankk, vetting tech events across Hyderabad and growing Venlix&rsquo;s creator and founder ecosystem.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-3.5 border-t border-rule text-xs sm:text-sm font-medium text-navy-900">
-              <a
-                href="https://instagram.com/buildwithshashankk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-emerald transition-colors"
-              >
-                <span>@buildwithshashankk on Instagram &rarr;</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/mylaramshashank/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-emerald transition-colors"
-              >
-                <Linkedin className="w-4 h-4 text-navy-700" aria-hidden="true" />
-                <span>linkedin.com/in/mylaramshashank</span>
-              </a>
-              <a
-                href="https://github.com/mylaramshashank"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-emerald transition-colors"
-              >
-                <Github className="w-4 h-4 text-navy-700" aria-hidden="true" />
-                <span>github.com/mylaramshashank</span>
-              </a>
-              <a
-                href="mailto:mylaramshashank@gmail.com"
-                className="flex items-center gap-2 text-emerald font-semibold hover:underline"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <span>mylaramshashank@gmail.com</span>
-              </a>
-            </div>
+          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl">
+            <h3 className="font-display text-xl font-bold text-navy-900">
+              Mylaram Shashank
+            </h3>
+            <p className="text-xs font-sans text-emerald font-bold mt-0.5 mb-2.5">
+              Co-founder · Product, Community &amp; Reels
+            </p>
+            <p className="text-sm font-sans text-slate leading-relaxed">
+              Creator of @buildwithshashankk, vetting tech events across Hyderabad and growing Venlix&rsquo;s creator and founder ecosystem.
+            </p>
           </div>
 
-          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl flex flex-col justify-between">
-            <div>
-              <h3 className="font-display text-xl font-bold text-navy-900">
-                Divyend Reddy
-              </h3>
-              <p className="text-xs font-sans text-emerald font-bold mt-0.5 mb-3">
-                Co-founder · Engineering &amp; Architecture
-              </p>
-              <p className="text-sm font-sans text-slate leading-relaxed mb-4">
-                Architecting the Venlix reel marketplace, fast video delivery pipelines, and creator hiring workflows that power the platform.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-3.5 border-t border-rule text-xs sm:text-sm font-medium text-navy-900">
-              <a
-                href="https://venlix.tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("venlix", undefined, "about_team_divyend_venlix")}
-                className="flex items-center gap-2 hover:text-emerald transition-colors"
-              >
-                <span>Explore Venlix (venlix.tech) &rarr;</span>
-              </a>
-              <a
-                href="https://venlix.tech/feed"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackClick("venlix", undefined, "about_team_divyend_feed")}
-                className="flex items-center gap-2 text-emerald font-semibold hover:underline"
-              >
-                <span>Browse Video Editor Reels &rarr;</span>
-              </a>
-            </div>
+          <div className="bg-paper border border-rule p-5 sm:p-6 rounded-2xl">
+            <h3 className="font-display text-xl font-bold text-navy-900">
+              Divyend Reddy
+            </h3>
+            <p className="text-xs font-sans text-emerald font-bold mt-0.5 mb-2.5">
+              Co-founder · Engineering &amp; Architecture
+            </p>
+            <p className="text-sm font-sans text-slate leading-relaxed">
+              Architecting the Venlix reel marketplace, fast video delivery pipelines, and creator hiring workflows that power the platform.
+            </p>
           </div>
         </div>
       </section>
