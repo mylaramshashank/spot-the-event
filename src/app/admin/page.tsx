@@ -10,6 +10,7 @@ import {
   getSuggestions,
   updateSuggestionStatus,
   getClickAnalytics,
+  clearLocalClickStats,
   generateWeeklyDigest,
   DigestMode,
   WHATSAPP_CHANNEL_URL,
@@ -48,6 +49,9 @@ export default function AdminPage() {
   const [digestText, setDigestText] = useState("");
   const [digestCopied, setDigestCopied] = useState(false);
   const [isCleaningClosed, setIsCleaningClosed] = useState(false);
+  const [isResettingAnalytics, setIsResettingAnalytics] = useState(false);
+  const [isRefreshingAnalytics, setIsRefreshingAnalytics] = useState(false);
+  const [analyticsNotice, setAnalyticsNotice] = useState("");
   const [emailConfig, setEmailConfig] = useState<{ configured: boolean; recipient: string }>({
     configured: false,
     recipient: "mylaramshashank@gmail.com",
@@ -583,6 +587,57 @@ export default function AdminPage() {
       setTestEmailNotice("Network error while testing email delivery.");
     } finally {
       setIsSendingTestEmail(false);
+    }
+  };
+
+  const handleRefreshAnalytics = async () => {
+    setIsRefreshingAnalytics(true);
+    setAnalyticsNotice("");
+    try {
+      if (dbMode === "supabase") {
+        const res = await fetch(`/api/admin/analytics?ts=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.analytics) {
+          setAnalytics(data.analytics);
+          setAnalyticsNotice("Synced latest click counts from Supabase.");
+        } else {
+          setAnalyticsNotice(data?.error || "Could not refresh click analytics.");
+        }
+      } else {
+        setAnalytics(getClickAnalytics());
+        setAnalyticsNotice("Refreshed local click analytics.");
+      }
+    } finally {
+      setIsRefreshingAnalytics(false);
+    }
+  };
+
+  const handleResetAnalytics = async () => {
+    if (
+      !confirm(
+        "Reset ALL click analytics to 0? This permanently clears tracked clicks in Supabase so tracking starts fresh from today."
+      )
+    ) {
+      return;
+    }
+    setIsResettingAnalytics(true);
+    setAnalyticsNotice("");
+    try {
+      clearLocalClickStats();
+      if (dbMode === "supabase") {
+        const res = await fetch("/api/admin/analytics", { method: "DELETE" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setAnalyticsNotice(data?.error || "Failed to clear Supabase analytics.");
+          return;
+        }
+        setAnalyticsNotice(`Reset complete — cleared ${data.deletedCount ?? 0} tracked click record(s).`);
+      } else {
+        setAnalyticsNotice("Cleared local click analytics.");
+      }
+      await loadData();
+    } finally {
+      setIsResettingAnalytics(false);
     }
   };
 
@@ -1473,27 +1528,68 @@ export default function AdminPage() {
       {/* TAB 5: CLICK ANALYTICS */}
       {activeTab === "analytics" && (
         <div className="space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="bg-paper border border-rule p-4 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <p className="text-xs font-sans font-semibold text-navy-900">
+                Real-time Click Analytics (no cache, paginated beyond 1,000 rows)
+              </p>
+              {analyticsNotice && (
+                <p className="text-xs font-sans font-semibold text-emerald">{analyticsNotice}</p>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={isRefreshingAnalytics}
+                onClick={handleRefreshAnalytics}
+                className="px-3.5 py-2 bg-navy-900 text-offwhite text-xs font-sans font-semibold rounded-sm hover:bg-navy-800 transition-colors disabled:opacity-50"
+              >
+                {isRefreshingAnalytics ? "Refreshing..." : "Refresh Data"}
+              </button>
+              <button
+                type="button"
+                disabled={isResettingAnalytics}
+                onClick={handleResetAnalytics}
+                className="px-3.5 py-2 bg-rust/10 border border-rust/30 text-rust text-xs font-sans font-semibold rounded-sm hover:bg-rust hover:text-offwhite transition-colors disabled:opacity-50"
+              >
+                {isResettingAnalytics ? "Resetting..." : "Reset All Clicks"}
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="bg-paper border border-rule p-4 rounded-sm">
-              <span className="text-slate text-xs font-sans">Total Tracked Clicks</span>
+              <span className="text-slate text-xs font-sans">Total Tracked</span>
               <div className="font-display text-3xl font-semibold text-navy-900 mt-1">
                 {analytics.totalClicks}
               </div>
             </div>
             <div className="bg-paper border border-rule p-4 rounded-sm">
-              <span className="text-slate text-xs font-sans">Register Button Clicks</span>
+              <span className="text-slate text-xs font-sans">Register Clicks</span>
               <div className="font-display text-3xl font-semibold text-emerald mt-1">
                 {analytics.byKind.register}
               </div>
             </div>
             <div className="bg-paper border border-rule p-4 rounded-sm">
-              <span className="text-slate text-xs font-sans">WhatsApp Channel Joins</span>
+              <span className="text-slate text-xs font-sans">WhatsApp Joins</span>
               <div className="font-display text-3xl font-semibold text-navy-900 mt-1">
                 {analytics.byKind.whatsapp}
               </div>
             </div>
             <div className="bg-paper border border-rule p-4 rounded-sm">
-              <span className="text-slate text-xs font-sans">Venlix Platform Visits</span>
+              <span className="text-slate text-xs font-sans">Instagram Taps</span>
+              <div className="font-display text-3xl font-semibold text-navy-900 mt-1">
+                {analytics.byKind.instagram}
+              </div>
+            </div>
+            <div className="bg-paper border border-rule p-4 rounded-sm">
+              <span className="text-slate text-xs font-sans">Share &amp; Calendar</span>
+              <div className="font-display text-3xl font-semibold text-navy-700 mt-1">
+                {analytics.byKind.share + analytics.byKind.calendar}
+              </div>
+            </div>
+            <div className="bg-paper border border-rule p-4 rounded-sm">
+              <span className="text-slate text-xs font-sans">Venlix Visits</span>
               <div className="font-display text-3xl font-semibold text-navy-700 mt-1">
                 {analytics.byKind.venlix}
               </div>
@@ -1516,8 +1612,41 @@ export default function AdminPage() {
                     <span className="font-medium text-navy-900">
                       {idx + 1}. {item.title}
                     </span>
-                    <span className="font-semibold text-emerald bg-emerald-100 px-2 py-0.5 rounded">
+                    <span className="font-semibold text-emerald bg-emerald-100 px-2 py-0.5 rounded shrink-0">
                       {item.clicks} clicks
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="bg-paper border border-rule p-6 rounded-sm">
+            <h3 className="font-display text-xl font-semibold text-navy-900 mb-4 pb-2 border-b border-rule">
+              Recent Click Activity (Latest 20)
+            </h3>
+            {analytics.recent.length === 0 ? (
+              <p className="text-xs font-sans text-slate">No click activity recorded yet.</p>
+            ) : (
+              <div className="space-y-2">
+                {analytics.recent.map((clk) => (
+                  <div
+                    key={clk.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-2 border-b border-rule/50 text-xs font-sans"
+                  >
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                      <span className="px-2 py-0.5 rounded bg-surface border border-rule font-semibold uppercase text-[10px] text-navy-900">
+                        {clk.kind}
+                      </span>
+                      <span className="font-medium text-navy-900 truncate">
+                        {clk.event_title || clk.source}
+                      </span>
+                      {clk.event_title && (
+                        <span className="text-slate text-[11px]">({clk.source})</span>
+                      )}
+                    </div>
+                    <span className="text-slate shrink-0 text-[11px] tabular-nums">
+                      {new Date(clk.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}
                     </span>
                   </div>
                 ))}

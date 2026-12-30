@@ -5,6 +5,9 @@ import { sanitizeExternalUrl } from "@/lib/utils";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+const noStoreFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, cache: "no-store" });
+
 export function isUuid(value: unknown): value is string {
   return typeof value === "string" && UUID_RE.test(value.trim());
 }
@@ -31,6 +34,7 @@ export function getSupabaseAdminClient(): SupabaseClient | null {
   if (!url || !key) return null;
   return createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },
+    global: { fetch: noStoreFetch },
   });
 }
 
@@ -93,6 +97,28 @@ export async function fetchPublishedEventsServer(): Promise<EventItem[]> {
   }
 }
 
+export async function fetchAllClickEventsServer(
+  supabase: SupabaseClient
+): Promise<{ data: ClickEventItem[]; error: string | null }> {
+  const pageSize = 1000;
+  const allRows: ClickEventItem[] = [];
+  for (let offset = 0; offset < 50000; offset += pageSize) {
+    const { data, error } = await supabase
+      .from("click_events")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) {
+      return { data: allRows, error: error.message };
+    }
+    const batch = (data || []) as ClickEventItem[];
+    allRows.push(...batch);
+    if (batch.length < pageSize) break;
+  }
+  return { data: allRows, error: null };
+}
+
 export function computeClickAnalytics(clicks: ClickEventItem[], events: EventItem[]) {
   const byKind: Record<ClickKind, number> = {
     register: 0,
@@ -103,6 +129,7 @@ export function computeClickAnalytics(clicks: ClickEventItem[], events: EventIte
     share: 0,
   };
   const clicksByEventId: Record<string, number> = {};
+  const eventTitleMap = new Map(events.map((e) => [e.id, e.title]));
 
   clicks.forEach((c) => {
     if (c.kind in byKind) {
@@ -116,16 +143,21 @@ export function computeClickAnalytics(clicks: ClickEventItem[], events: EventIte
   const topEvents = Object.entries(clicksByEventId)
     .map(([id, count]) => ({
       id,
-      title: events.find((e) => e.id === id)?.title || id,
+      title: eventTitleMap.get(id) || "Archived / Removed Event",
       clicks: count,
     }))
     .sort((a, b) => b.clicks - a.clicks)
-    .slice(0, 10);
+    .slice(0, 15);
+
+  const recent = clicks.slice(0, 20).map((c) => ({
+    ...c,
+    event_title: c.event_id ? eventTitleMap.get(c.event_id) || "Archived Event" : undefined,
+  }));
 
   return {
     totalClicks: clicks.length,
     byKind,
     topEvents,
-    recent: clicks.slice(0, 15),
+    recent,
   };
 }

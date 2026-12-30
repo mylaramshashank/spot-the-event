@@ -283,6 +283,15 @@ export function getClickStats(): ClickEventItem[] {
   }
 }
 
+export function clearLocalClickStats(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(CLICKS_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function getClickAnalytics() {
   const clicks = getClickStats();
   const events = getEvents();
@@ -295,6 +304,7 @@ export function getClickAnalytics() {
     share: 0,
   };
   const clicksByEventId: Record<string, number> = {};
+  const eventTitleMap = new Map(events.map((e) => [e.id, e.title]));
 
   clicks.forEach((c) => {
     if (c.kind in byKind) {
@@ -308,17 +318,22 @@ export function getClickAnalytics() {
   const topEvents = Object.entries(clicksByEventId)
     .map(([id, count]) => ({
       id,
-      title: events.find((e) => e.id === id)?.title || id,
+      title: eventTitleMap.get(id) || "Archived / Removed Event",
       clicks: count,
     }))
     .sort((a, b) => b.clicks - a.clicks)
-    .slice(0, 10);
+    .slice(0, 15);
+
+  const recent = clicks.slice(0, 20).map((c) => ({
+    ...c,
+    event_title: c.event_id ? eventTitleMap.get(c.event_id) || "Archived Event" : undefined,
+  }));
 
   return {
     totalClicks: clicks.length,
     byKind,
     topEvents,
-    recent: clicks.slice(0, 15),
+    recent,
   };
 }
 
