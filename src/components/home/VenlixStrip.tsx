@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { trackClick } from "@/lib/storage";
 
 export function VenlixStrip() {
@@ -11,7 +12,7 @@ export function VenlixStrip() {
   return (
     <div className="w-full py-6 px-4 border-t border-rule bg-offwhite text-center">
       <p className="text-sm font-sans text-slate">
-        Spot the Event is built by{" "}
+        Built by{" "}
         <a
           href="https://venlix.tech"
           target="_blank"
@@ -21,7 +22,13 @@ export function VenlixStrip() {
         >
           Venlix
         </a>
-        , a visual-first way to hire video&nbsp;editors.
+        {" "}— hire Telugu, English &amp; Hindi video editors by watching real portfolio reels first.{" "}
+        <Link
+          href="/about"
+          className="font-semibold text-emerald hover:underline underline-offset-2"
+        >
+          Learn more &rarr;
+        </Link>
       </p>
     </div>
   );

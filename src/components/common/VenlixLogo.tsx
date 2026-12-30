@@ -1,16 +1,20 @@
 import React from "react";
 
 interface VenlixLogoProps {
-  variant?: "mark" | "header" | "footer";
+  variant?: "mark" | "header" | "footer" | "venlix";
+  dark?: boolean;
   className?: string;
   size?: number;
 }
 
-export function VenlixLogo({ variant = "mark", className = "", size = 28 }: VenlixLogoProps) {
-  // Flat two-color redraw:
-  // Top-left square in Navy 900 (#0B1530),
-  // Bottom-right square in Emerald (#17795A),
-  // Pixels in Navy 700 (#16264F). No glow.
+export function VenlixLogo({
+  variant = "mark",
+  dark,
+  className = "",
+  size = 28,
+}: VenlixLogoProps) {
+  const isDarkSurface = dark ?? (variant === "footer" || variant === "venlix");
+
   const mark = (
     <svg
       width={size}
@@ -21,14 +25,14 @@ export function VenlixLogo({ variant = "mark", className = "", size = 28 }: Venl
       className="shrink-0"
       aria-label="Venlix logo"
     >
-      {/* Top-left rounded square in Navy 900 */}
-      <rect x="2" y="2" width="13" height="13" rx="3" fill="#0B1530" />
-      {/* Connecting pixels in Navy 700 */}
-      <rect x="17" y="5" width="4" height="4" rx="1" fill="#16264F" />
-      <rect x="11" y="17" width="4" height="4" rx="1" fill="#16264F" />
-      <rect x="17" y="11" width="4" height="4" rx="1" fill="#17795A" />
+      {/* Top-left rounded square: high-contrast offwhite on dark surfaces, Navy 900 on light */}
+      <rect x="2" y="2" width="13" height="13" rx="3" fill={isDarkSurface ? "#F8FAFC" : "#0B1530"} />
+      {/* Connecting pixels */}
+      <rect x="17" y="5" width="4" height="4" rx="1" fill={isDarkSurface ? "#CBD5E1" : "#16264F"} />
+      <rect x="11" y="17" width="4" height="4" rx="1" fill={isDarkSurface ? "#CBD5E1" : "#16264F"} />
+      <rect x="17" y="11" width="4" height="4" rx="1" fill={isDarkSurface ? "#10B981" : "#17795A"} />
       {/* Bottom-right rounded square in Emerald */}
-      <rect x="17" y="17" width="13" height="13" rx="3" fill="#17795A" />
+      <rect x="17" y="17" width="13" height="13" rx="3" fill={isDarkSurface ? "#10B981" : "#17795A"} />
     </svg>
   );
 
@@ -52,7 +56,23 @@ export function VenlixLogo({ variant = "mark", className = "", size = 28 }: Venl
     );
   }
 
-  // Footer / About lockup
+  if (variant === "venlix") {
+    return (
+      <div className={`inline-flex items-center gap-3 ${className}`}>
+        {mark}
+        <div className="flex flex-col">
+          <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-offwhite">
+            VENLIX
+          </span>
+          <span className="text-xs font-semibold text-emerald-400">
+            Where Skill Flows · Reel Marketplace
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // Footer lockup
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>
       {mark}

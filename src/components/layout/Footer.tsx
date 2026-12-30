@@ -131,20 +131,28 @@ export function Footer() {
 
             <div className="col-span-2 sm:col-span-1">
               <span className="block text-xs font-sans font-semibold text-emerald-400 mb-3">
-                Venlix Platform
+                Venlix · Where Skill Flows
               </span>
               <p className="text-xs sm:text-sm text-offwhite/80 leading-relaxed max-w-[34ch]">
-                Spot the Event is built by Venlix, a visual-first platform for hiring video&nbsp;editors.
+                Hire Telugu, English &amp; Hindi video editors by watching real portfolio reels first — direct WhatsApp&nbsp;contact.
               </p>
-              <a
-                href="https://venlix.tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => handleOutbound("venlix", "footer_venlix_link")}
-                className="mt-3 inline-flex items-center text-xs sm:text-sm font-semibold text-emerald-400 hover:underline"
-              >
-                Explore Venlix &rarr;
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://venlix.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleOutbound("venlix", "footer_venlix_link")}
+                  className="inline-flex items-center text-xs sm:text-sm font-semibold text-emerald-400 hover:underline"
+                >
+                  Explore Venlix &rarr;
+                </a>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center text-xs sm:text-sm font-medium text-offwhite/80 hover:text-offwhite underline underline-offset-2"
+                >
+                  About Venlix
+                </Link>
+              </div>
             </div>
           </div>
         </div>
