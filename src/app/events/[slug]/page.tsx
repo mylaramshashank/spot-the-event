@@ -5,6 +5,12 @@ import { EventDetailClient } from "@/components/events/EventDetailClient";
 import { formatDate, getEventGeoBadge, sanitizeExternalUrl } from "@/lib/utils";
 
 export const revalidate = 60;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const events = await fetchPublishedEventsServer();
+  return events.map((event) => ({ slug: event.slug }));
+}
 
 interface EventPageProps {
   params: { slug: string };

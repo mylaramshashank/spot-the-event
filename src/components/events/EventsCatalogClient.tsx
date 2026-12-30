@@ -112,6 +112,9 @@ export function EventsCatalogClient({ initialEvents }: EventsCatalogClientProps)
     // Sorting
     list.sort((a, b) => {
       if (filters.sortBy === "closing_soon") {
+        const aEnded = Number(getEventStatus(a) === "ended");
+        const bEnded = Number(getEventStatus(b) === "ended");
+        if (aEnded !== bEnded) return aEnded - bEnded;
         return new Date(a.deadline_at).getTime() - new Date(b.deadline_at).getTime();
       }
       if (filters.sortBy === "recently_added") {

@@ -62,7 +62,7 @@ export function PickTrackSection({ events }: PickTrackSectionProps) {
           <div>
             <div className="flex items-start justify-between gap-3 mb-3">
               <h3 className="font-display text-2xl sm:text-3xl font-semibold text-navy-900 group-hover:text-emerald transition-colors leading-tight">
-                Meetups &amp; Hands-on&nbsp;Workshops
+                Meetups, Workshops &amp;&nbsp;Talks
               </h3>
               <span className="shrink-0 text-xs font-sans font-semibold px-2.5 py-1 rounded-full bg-surface border border-rule text-navy-900 whitespace-nowrap">
                 {meetupsCount} open now

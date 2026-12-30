@@ -29,7 +29,7 @@ export function ThisWeekSection({ events }: ThisWeekSectionProps) {
         </div>
         <Link
           href="/events"
-          className="text-xs sm:text-sm font-sans font-semibold text-navy-900 hover:text-emerald transition-colors underline underline-offset-4"
+          className="text-xs sm:text-sm font-sans font-semibold text-navy-900 hover:text-emerald transition-colors underline underline-offset-4 whitespace-nowrap shrink-0"
         >
           See all ({events.length}) &rarr;
         </Link>

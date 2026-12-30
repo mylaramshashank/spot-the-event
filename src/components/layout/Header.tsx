@@ -68,7 +68,7 @@ export function Header() {
           <div className="h-4 w-px bg-rule hidden sm:block" />
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -134,7 +134,7 @@ export function Header() {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
-              className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-rule bg-paper text-navy-900 hover:bg-surface active:scale-95 transition-all"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-rule bg-paper text-navy-900 hover:bg-surface active:scale-95 transition-all"
             >
               {mobileMenuOpen ? (
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -155,7 +155,7 @@ export function Header() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-4 top-20 z-40 bg-paper rounded-2xl border border-rule shadow-xl p-4">
+        <div className="lg:hidden fixed inset-x-4 top-20 z-40 bg-paper rounded-2xl border border-rule shadow-xl p-4">
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =

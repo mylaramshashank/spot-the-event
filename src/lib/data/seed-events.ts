@@ -37,46 +37,6 @@ Event Highlights:
     updated_at: '2026-12-25T17:35:00+05:30',
   },
   {
-    id: '550a0b00-a632-44c5-88d0-b42751bca987',
-    slug: 'dev-duel-elan-nvision-2027-iit-hyderabad',
-    title: 'Dev Duel – Elan & nVision 2027, IIT Hyderabad',
-    type: 'hackathon',
-    start_at: '2027-01-09T11:00:00+05:30',
-    end_at: '2027-01-09T13:00:00+05:30',
-    venue_name: 'IIT Hyderabad (Indian Institute of Technology), Kandi, Sangareddy, Telangana',
-    venue_map_url: 'https://maps.google.com/?q=IIT+Hyderabad+Kandi+Sangareddy+Telangana',
-    city: 'Hyderabad',
-    mode: 'hybrid',
-    fee_text: '₹400',
-    is_free: false,
-    eligibility: 'Open to all individuals (1–4 members; one team per participant)',
-    team_size: '1–4 Members',
-    prize: '₹40,000 Cash & Goodies + Concert Pass & Certificates',
-    organizer: 'Elan & nVision 2027, IIT Hyderabad',
-    register_url: 'https://unstop.com/hackathons/dev-duel-elan-nvision-2027-iit-hyderabad-1845920',
-    deadline_at: '2026-12-29T22:00:00+05:30',
-    reel_url: '',
-    reel_code: '11',
-    poster_url: '/posters/dev-duel-elan-nvision-2027-iit-hyderabad.png',
-    description: `⚠️ **DEADLINE & ORIGINALITY RULE:** Registration & Round 1 submission close **29 Dec 2026 (10:00 PM IST)**. Only original work built during the hackathon is allowed — **pre-existing projects will be disqualified** (max one team per participant).
-
-Event Highlights:
-• **IIT Hyderabad Flagship:** Software hackathon under **Elan & nVision 2027** with an **Online Round** followed by an **offline Grand Finale at IIT Hyderabad on 9 Jan 2027** (11:00 AM – 1:00 PM IST).
-• **Theme — Beyond the Group Chat:** Replace campus workflows that currently run on WhatsApp groups and Google Forms.
-• **Round 1 Submission:** Submit a **GitHub repo** with a setup **README.md** plus a **3–5 min demo video** (live deployment earns bonus points).
-• **₹40,000 Prizes + Fest Perks:** **₹20,000** Winner, **₹12,000** Runner-up, **₹8,000** 2nd Runner-up, certificates, **free access to all concerts & events**, and accommodation discounts.
-
-Important Links:
-• [Problem Statement (Google Doc)](https://docs.google.com/document/d/1B52qbf1PEThOkH3vMPAGGehCCZDDALFRtYUABhryKX4/edit?usp=sharing)
-• [Official Rulebook (Google Doc)](https://docs.google.com/document/d/1JpkE6X6VFxXpWmC5rLYB4w9Oh-LZoJZKiZTlu-nHT7s/edit?usp=sharing)
-• [Join Discord Server (Updates & Rooms)](https://discord.gg/XKYGuzbBb)`,
-    featured_note: '',
-    verified: true,
-    status: 'published',
-    created_at: '2026-12-25T17:10:18+05:30',
-    updated_at: '2026-12-25T17:35:00+05:30',
-  },
-  {
     id: 'f28ab94e-8c96-4b7d-b9f8-df6917435db2',
     slug: 'ey-techathon-70-ai-for-a-billion-voices',
     title: 'EY Techathon 7.0 | AI for a Billion Voices',
